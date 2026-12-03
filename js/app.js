@@ -17,7 +17,7 @@ const est = () => modo().estaciones[indice];
 const escena = new Escena($("#lienzo"), (obra) => abrirVisor(obra));
 window.kzEscena = escena; // solo para pruebas desde la consola
 const pct = $("#cargaPct");
-escena.cargar((p) => { pct.textContent = Math.round(p * 100) + "%"; })
+escena.cargar((p) => { pct.textContent = Math.min(100, Math.round(p * 100)) + "%"; })
   .then(() => { $("#entrada").classList.add("lista"); escena.irA(est(), modo(), true); })
   .catch((err) => { console.error(err); $("#entrada").classList.add("lista"); pct.textContent = "sin 3D"; });
 (function bucle() { escena.render(); requestAnimationFrame(bucle); })();
