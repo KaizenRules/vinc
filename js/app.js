@@ -3,8 +3,9 @@
    (cada gesto de scroll = una estación completa), línea del día,
    panel de trabajos y visor.
    ========================================================= */
-import { MODOS, PLANES, WHATSAPP, EXPERIENCIA } from "./datos.js?v=5.4";
-import { Escena } from "./escena.js?v=5.4";
+import { MODOS, PLANES, WHATSAPP, EXPERIENCIA } from "./datos.js?v=5.8";
+import { Escena } from "./escena.js?v=5.8";
+import { Planos } from "./planos.js?v=5.8";
 
 const $ = (s) => document.querySelector(s);
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,11 +17,23 @@ const est = () => modo().estaciones[indice];
 /* ---------- escena 3D ---------- */
 const escena = new Escena($("#lienzo"), (obra) => abrirVisor(obra));
 window.kzEscena = escena; // solo para pruebas desde la consola
+const planos = new Planos($("#planos"));
+/* La escena 3D y los planos de imagen siempre se mueven juntos. */
+function irEscena(e, m, instantaneo) {
+  escena.irA(e, m, instantaneo); planos.irA(e, instantaneo);
+  planos.precargar(m.estaciones[m.estaciones.indexOf(e) + 1]);
+}
 const pct = $("#cargaPct");
 escena.cargar((p) => { pct.textContent = Math.min(100, Math.round(p * 100)) + "%"; })
-  .then(() => { $("#entrada").classList.add("lista"); escena.irA(est(), modo(), true); })
+  .then(() => { $("#entrada").classList.add("lista"); irEscena(est(), modo(), true); })
   .catch((err) => { console.error(err); $("#entrada").classList.add("lista"); pct.textContent = "sin 3D"; });
-(function bucle() { escena.render(); requestAnimationFrame(bucle); })();
+let tapadoDesde = 0;
+(function bucle(t) {
+  // con un plano a la vista el 3D queda oculto: se deja de dibujar tras el fundido (ahorra batería)
+  if (!planos.activo) tapadoDesde = 0; else if (!tapadoDesde) tapadoDesde = t || 1;
+  if (!tapadoDesde || t - tapadoDesde < 1300) escena.render();
+  requestAnimationFrame(bucle);
+})(0);
 
 /* ---------- pintar estación ---------- */
 const enlaceWhats = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
@@ -64,7 +77,7 @@ function ir(nuevo, forzar = false) {
   caja.classList.add("sale");
   cerrarObras();
   setTimeout(() => {
-    indice = nuevo; pintar(); escena.irA(est(), modo());
+    indice = nuevo; pintar(); irEscena(est(), modo());
     caja.classList.remove("sale"); caja.classList.add("entra");
     requestAnimationFrame(() => requestAnimationFrame(() => caja.classList.remove("entra")));
     setTimeout(() => {
@@ -85,7 +98,7 @@ function cambiarModo(clave) {
 document.querySelectorAll("[data-elegir]").forEach((b) => b.addEventListener("click", () => {
   modoClave = b.dataset.elegir; document.body.dataset.modo = modoClave;
   document.querySelectorAll(".selector button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.modo === modoClave)));
-  indice = 0; pintar(); escena.irA(est(), modo());
+  indice = 0; pintar(); irEscena(est(), modo());
   $("#entrada").classList.add("fuera"); iniciado = true;
 }));
 $("#irInicio").addEventListener("click", (e) => { e.preventDefault(); ir(0); });
@@ -226,4 +239,4 @@ $("#cerrarExp").addEventListener("click", cerrarExp);
 
 pintar();
 // atajo de pruebas en consola: kzEstacion("politico", 4)
-window.kzEstacion = (m, i) => { $("#entrada").classList.add("fuera"); iniciado = true; if (m !== modoClave) { modoClave = m; document.body.dataset.modo = m; } document.querySelectorAll(".selector button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === m))); indice = i; pintar(); escena.irA(est(), modo(), true); };
+window.kzEstacion = (m, i) => { $("#entrada").classList.add("fuera"); iniciado = true; if (m !== modoClave) { modoClave = m; document.body.dataset.modo = m; } document.querySelectorAll(".selector button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === m))); indice = i; pintar(); irEscena(est(), modo(), true); };
