@@ -14,18 +14,20 @@ export const PROYECTOS = [
     texto: "Diseño de la experiencia y la interfaz del sitio web: portada, facultades y navegación entre programas.",
   },
   {
-    id: "upg-fca", titulo: "Posgrado en Administración", cliente: "UNCP · Huancayo", cuando: "2024 – 2026",
+    id: "upg-fca", titulo: "Posgrado en Administración", posgrado: true,
+    reels: [{ tipo: "fb", url: "https://www.facebook.com/reel/2290123168147670", titulo: "Reel de admisión", vertical: true }],
+    cliente: "UNCP · Huancayo", cuando: "2024 – 2026",
     texto: "Estrategia de marketing digital para la admisión de maestrías y doctorado: videos de campaña, pauta, brochures, calendarios y piezas para WhatsApp.",
     resultado: "Resolución de reconocimiento por récord histórico de ingresantes con trafficking digital (2024).",
-    enlaces: [["Ver videos", "https://www.facebook.com/share/r/1As5f9jiz2/"], ["Ver la página", "https://www.facebook.com/profile.php?id=61576979813434"]],
+    enlaces: [["Ver la página", "https://www.facebook.com/profile.php?id=61576979813434"]],
   },
   {
-    id: "upg-fic", titulo: "Posgrado en Ingeniería Civil", cliente: "UNCP · Diseño gráfico", cuando: "2026",
-    texto: "Servicio de diseño gráfico para la Unidad de Posgrado en Ingeniería Civil.",
+    id: "upg-fic", titulo: "Posgrado en Ingeniería Civil", posgrado: true, cliente: "UNCP · Huancayo", cuando: "2026",
+    texto: "Campaña de admisión de la Unidad de Posgrado en Ingeniería Civil: videos de sus programas, piezas gráficas y publicidad en redes.",
   },
   {
-    id: "upg-fimm", titulo: "Posgrado en Ingeniería Metalúrgica y de Materiales", cliente: "UNCP · Publicidad en redes", cuando: "2026",
-    texto: "Publicidad en redes para impulsar el periodo de admisión: videos de campaña verticales.",
+    id: "upg-fimm", titulo: "Posgrado en Ingeniería Metalúrgica y de Materiales", posgrado: true, cliente: "UNCP · Huancayo", cuando: "2026",
+    texto: "Campaña de admisión de la Unidad de Posgrado en Ingeniería Metalúrgica y de Materiales: videos, piezas gráficas y publicidad en redes.",
   },
   {
     id: "sciencia-discovery", titulo: "Sciencia Discovery", cliente: "Revista científica · Web y editorial",
@@ -43,12 +45,15 @@ export const PROYECTOS = [
   {
     id: "hys", titulo: "Clínica H&S", cliente: "Huancayo · Audiovisual",
     texto: "Idea, grabación y edición de videos: la campaña de Santiago en redes y el aniversario número 18 de la clínica.",
-    enlaces: [["Ver en TikTok", "https://www.tiktok.com/@clinicahys/video/7530032929767066885"]],
+    reels: [
+      { tipo: "tt", id: "7530032929767066885", titulo: "Reel de Santiago", mini: "assets/trabajos/hys-2-m.webp", vertical: true },
+      { tipo: "fuera", url: "https://www.tiktok.com/@clinicahys", titulo: "Más reels", mini: "assets/trabajos/hys-1-m.webp", vertical: true },
+    ],
   },
   {
     id: "vidacplus", titulo: "Vida C Plus", cliente: "Homeopáticos · Audiovisual",
     texto: "Videos de campaña y tráfico pagado para sus productos.",
-    enlaces: [["Ver en TikTok", "https://vt.tiktok.com/ZSmNoYEff/"]],
+    reels: [{ tipo: "tt", id: "7434586212414934327", titulo: "Reel en TikTok", mini: "assets/trabajos/vidacplus-1-m.webp", vertical: true }],
   },
 ];
 

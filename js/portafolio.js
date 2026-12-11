@@ -1,11 +1,12 @@
 /* Vinc × Kaizen — intro, menú, vistas y visor (v9). Sin librerías. */
-import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=11.3";
-import { SERIES } from "./fotos.js?v=11.3";
-import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=11.3";
-import { PROYECTOS, CINTA, EQUIPO, CORREO, REDES } from "./obras.js?v=11.3";
-import { VIDEOS } from "./videos.js?v=11.3";
-import { CARRETES } from "./carretes.js?v=11.3";
-import { CASOS, PLAN } from "./politica.js?v=11.3";
+import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=12.1";
+import { SERIES } from "./fotos.js?v=12.3";
+import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=12.1";
+import { PROYECTOS, CINTA, EQUIPO, CORREO, REDES } from "./obras.js?v=12.1";
+import { VIDEOS } from "./videos.js?v=12.1";
+import { CARRETES } from "./carretes.js?v=12.1";
+import { CASOS, PLAN, RECIBE } from "./politica.js?v=12.1";
+import { MATERIAL } from "./politica-img.js?v=12.1";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -67,37 +68,93 @@ const cierre = (titulo, msj) => {
   </footer>`;
 };
 
-/* ---------- reproductor con carrete: videos propios dentro de la web ---------- */
-function carrete(id, titulo) {
-  const lista = CARRETES[id];
-  if (!lista?.length) return "";
-  const ruta = (n, ext) => `assets/carretes/${n}.${ext}?v=11.3`;
-  const [n0, , v0] = lista[0];
+/* ---------- visor de videos: escena a la medida del video y lista al costado ---------- */
+let cines = [];
+const rutaVideo = (n, ext) => `assets/carretes/${n}.${ext}?v=12.1`;
+
+/* elementos: {tipo: "mp4"|"fb"|"tt"|"fuera", titulo, mini, vertical, n, url, id} */
+const delCarrete = (id) => (CARRETES[id] || []).map(([n, titulo, vertical]) => ({ tipo: "mp4", n, titulo, vertical, mini: rutaVideo(n, "jpg") }));
+
+const marcoFb = (url) => `<div class="marco" data-fb="${url}"><a href="${url}" target="_blank" rel="noopener">Abrir en Facebook ↗</a></div>`;
+
+function escena(x, titulo) {
+  if (x.tipo === "mp4") return `
+    ${x.vertical ? "" : `<img class="cine__fondo" src="${x.mini}" alt="">`}
+    <video src="${rutaVideo(x.n, "mp4")}" poster="${x.mini}" controls playsinline preload="none" aria-label="${titulo}: ${x.titulo}"></video>`;
+  if (x.tipo === "fb") return marcoFb(x.url);
+  if (x.tipo === "tt") return `<iframe src="https://www.tiktok.com/player/v1/${x.id}?rel=0" title="${titulo}: ${x.titulo}" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
+  return `<a class="cine__fuera" href="${x.url}" target="_blank" rel="noopener"><img src="${x.mini}" alt="${x.titulo}"><span>Ver en TikTok ↗</span></a>`;
+}
+
+function cine(items, titulo) {
+  if (!items.length) return "";
+  const c = cines.push({ items, titulo }) - 1;
   return `
-    <div class="carrete">
-      <div class="carrete__pantalla">
-        <img class="pantalla__fondo" src="${ruta(n0, "jpg")}" alt="">
-        <video src="${ruta(n0, "mp4")}" poster="${ruta(n0, "jpg")}" controls playsinline preload="none" aria-label="Video de ${titulo}"></video>
-      </div>
-      ${lista.length > 1 ? `<div class="carrete__tira">${lista.map(([n, t, v], i) => `
-        <button data-video="${n}" aria-current="${i === 0}" aria-label="Ver ${t}">
-          <img src="${ruta(n, "jpg")}" alt="" loading="lazy"><span>${t}</span>
+    <div class="cine cine--${items[0].vertical ? "v" : "h"}${items.length > 1 ? "" : " cine--solo"}" data-cine="${c}">
+      <div class="cine__escena">${escena(items[0], titulo)}</div>
+      ${items.length > 1 ? `<div class="cine__lista">${items.map((x, i) => `
+        <button data-clip="${i}" aria-current="${i === 0}">
+          ${x.mini ? `<img src="${x.mini}" alt="" loading="lazy">` : `<i>▶</i>`}<span>${x.titulo}</span>
         </button>`).join("")}</div>` : ""}
     </div>`;
 }
 
-/* reel de Facebook: se carga solo si la persona lo pide */
-const reel = (url, titulo) => `
-  <div class="reel">
-    <button class="reel__ver" data-reel="${url}" data-titulo="${titulo}"><b>▶</b>Ver el reel aquí</button>
-    <a href="${url}" target="_blank" rel="noopener">Abrir en Facebook ↗</a>
-  </div>`;
+function verClip(boton) {
+  const caja = boton.closest(".cine");
+  const { items, titulo } = cines[Number(caja.dataset.cine)];
+  const x = items[Number(boton.dataset.clip)];
+  caja.classList.toggle("cine--v", x.vertical);
+  caja.classList.toggle("cine--h", !x.vertical);
+  const donde = $(".cine__escena", caja);
+  donde.innerHTML = escena(x, titulo);
+  activarReels(donde);
+  $("video", donde)?.play().catch(() => {});
+  $$("[data-clip]", caja).forEach((b) => b.setAttribute("aria-current", String(b === boton)));
+}
+
+/* reels de Facebook: el marco se crea cuando la persona llega a verlo, al ancho real */
+let vigiaReels = null;
+function activarReels(raiz) {
+  vigiaReels ||= new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting || target.querySelector("iframe")) return;
+    vigiaReels.unobserve(target);
+    const ancho = Math.round(target.clientWidth) || 320;
+    const f = document.createElement("iframe");
+    f.src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(target.dataset.fb)}&show_text=false&width=${ancho}&height=${Math.round(ancho * 16 / 9)}`;
+    f.title = "Reel de Facebook";
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    target.append(f);
+  }), { rootMargin: "300px" });
+  $$("[data-fb]", raiz).forEach((m) => vigiaReels.observe(m));
+}
+
+/* pestañas: [[nombre, contenido]]; las vacías no aparecen */
+let nPestanas = 0;
+function pestanas(lista) {
+  const hay = lista.filter(([, html]) => html);
+  if (!hay.length) return "";
+  const k = nPestanas++;
+  return `
+    <div class="pestanas">
+      <div class="pestanas__botones" role="tablist">${hay.map(([nombre], i) => `<button role="tab" id="t${k}-${i}" aria-controls="p${k}-${i}" aria-selected="${i === 0}">${nombre}</button>`).join("")}</div>
+      ${hay.map(([, html], i) => `<div role="tabpanel" id="p${k}-${i}" aria-labelledby="t${k}-${i}"${i ? " hidden" : ""}>${html}</div>`).join("")}
+    </div>`;
+}
+
+/* imágenes que se amplían (flyers, piezas, fotos de campaña) */
+function laminas(nombres, base, titulo, clase = "") {
+  if (!nombres?.length) return "";
+  const g = grupo(nombres.map((n) => ({ src: `${base}${n}.webp`, mini: `${base}${n}-m.webp`, titulo })));
+  return `<div class="laminas ${clase}">${nombres.map((n, i) => `
+    <button data-g="${g}" data-i="${i}" aria-label="Ampliar ${titulo}, imagen ${i + 1}"><img src="${base}${n}-m.webp" alt="" loading="lazy"></button>`).join("")}</div>`;
+}
 
 /* ---------- Digital ---------- */
 function pantalla(p) {
   const v = VIDEOS[p.id];
   if (!v) return "";
-  const src = `assets/videos/${p.id}.mp4?v=11.3`, poster = `assets/videos/${p.id}.webp?v=11.3`;
+  const src = `assets/videos/${p.id}.mp4?v=12.1`, poster = `assets/videos/${p.id}.webp?v=12.1`;
   if (p.web) return `
     <div class="navegador">
       <p class="navegador__barra"><i></i><i></i><i></i><span>${new URL(p.web).host}</span></p>
@@ -114,14 +171,14 @@ function pantalla(p) {
     </div>`;
 }
 
-function mosaico(p) {
-  const imgs = PIEZAS[p.id] || [];
-  if (!imgs.length) return "";
-  const g = grupo(imgs.map(([n]) => ({ src: `assets/trabajos/${n}.webp`, titulo: p.titulo })));
-  return `<div class="piezas">${imgs.map(([n, w, h], i) => `
-    <button class="pieza" style="--r:${(w / h).toFixed(3)}" data-g="${g}" data-i="${i}" aria-label="Ampliar ${p.titulo}, imagen ${i + 1}">
-      <img src="assets/trabajos/${n}-m.webp" alt="" width="${w}" height="${h}" loading="lazy">
-    </button>`).join("")}</div>`;
+/* los tres posgrados comparten formato: videos y flyers */
+function obra(p) {
+  const videos = [...delCarrete(p.id), ...(p.reels || [])];
+  if (p.posgrado) return pestanas([
+    ["Videos", cine(videos, p.titulo)],
+    ["Flyers", laminas((PIEZAS[p.id] || []).map(([n]) => n), "assets/trabajos/", p.titulo, "laminas--enteras")],
+  ]);
+  return cine(videos, p.titulo) || pantalla(p);
 }
 
 function proyecto(p) {
@@ -131,10 +188,11 @@ function proyecto(p) {
       <h2>${p.titulo}</h2>
       <p class="proyecto__meta">${[p.cliente, p.cuando].filter(Boolean).join(" · ")}</p>
       <p class="proyecto__texto">${p.texto}</p>
+      ${p.posgrado ? `<ul class="hice"><li>Videos de campaña</li><li>Flyers y piezas gráficas</li><li>Campaña de marketing digital</li></ul>` : ""}
       ${p.resultado ? `<p class="proyecto__resultado">${p.resultado}</p>` : ""}
       ${p.enlaces ? `<p class="proyecto__enlaces">${p.enlaces.map(([t, u]) => `<a class="boton" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</p>` : ""}
     </div>
-    <div class="proyecto__obra">${carrete(p.id, p.titulo) || pantalla(p)}${mosaico(p)}</div>
+    <div class="proyecto__obra">${obra(p)}</div>
   </article>`;
 }
 
@@ -143,38 +201,88 @@ function digital() {
   return `
     ${portada("Marcas que se ven nítidas.", "ideas que no pasan de largo", "Soy Vincent Vergara. Hago marketing digital, diseño y video para universidades, clínicas y negocios que quieren que los miren.")}
     <div class="cinta vidrio" aria-label="Resultados"><div class="cinta__tira">${cinta}${cinta.replace(/<span>/g, '<span aria-hidden="true">')}</div></div>
-    ${PROYECTOS.filter((p) => CARRETES[p.id] || VIDEOS[p.id] || PIEZAS[p.id]).map(proyecto).join("")}
+    ${PROYECTOS.filter((p) => CARRETES[p.id] || VIDEOS[p.id] || p.reels).map(proyecto).join("")}
     ${cierre("Hagamos que tu marca se vea.", "Hola Vinc, vi tu portafolio y quiero hacer crecer mi marca")}`;
 }
 
 /* ---------- Político ---------- */
+const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+const pct = (n) => `${n.toLocaleString("es-ES", { maximumFractionDigits: 1 })}\u00a0%`;
+const sello = (c, etiqueta = "p") => `<${etiqueta} class="sello${c.resultado === "Ganador" ? "" : " sello--plata"}">${c.resultado}</${etiqueta}>`;
+
+function resultados(c) {
+  const r = c.res, gano = c.resultado === "Ganador";
+  const barra = (quien, valor, clase) => `
+    <li class="${clase}"><span>${quien}</span><i style="--v:${(valor / Math.max(r.pct, r.rival) * 100).toFixed(1)}%"></i><b>${valor.toLocaleString("es-ES", { minimumFractionDigits: 2 })}\u00a0%</b></li>`;
+  return `
+    <div class="res">
+      <ul class="res__cifras">
+        <li><b>${miles(r.votos)}</b><span>votos</span></li>
+        <li><b>${pct(r.pct)}</b><span>de los votos válidos</span></li>
+        <li><b>${r.ventaja ? "+" + miles(r.ventaja) : "<100"}</b><span>${r.ventaja ? "votos de ventaja" : "votos de diferencia"}</span></li>
+      </ul>
+      <ul class="res__barras">${gano
+        ? barra(c.nombre, r.pct, "yo-barra") + barra("Segundo lugar", r.rival, "")
+        : barra("Primer lugar", r.rival, "") + barra(c.nombre, r.pct, "yo-barra")}</ul>
+      <p class="res__nota">${r.nota} Fuente: <a href="${r.fuente[1]}" target="_blank" rel="noopener">${r.fuente[0]} ↗</a></p>
+    </div>`;
+}
+
+function caso(c) {
+  const m = MATERIAL[c.id] || {};
+  return `
+    <article class="bloque caso vidrio" id="c-${c.id}">
+      <header class="caso__cabeza">
+        <div>
+          ${sello(c)}
+          <h2>${c.nombre}</h2>
+          <p class="caso__cargo">${c.cargo}</p>
+          <p class="caso__rol">Mi cargo: <strong>${c.rol}</strong></p>
+        </div>
+        <p class="caso__cifra"><b>${miles(c.res.votos)}</b><span>votos · ${pct(c.res.pct)}</span></p>
+      </header>
+      ${c.hice ? `<ul class="hice hice--filas">${c.hice.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
+      ${pestanas([
+        ["Reels", `<div class="reels">${c.reels.map(marcoFb).join("")}</div>`],
+        ["Videos", cine(delCarrete(c.id), c.nombre)],
+        ["Piezas", laminas(m.piezas, "assets/politica/", c.nombre, "laminas--enteras")],
+        ["Fotografías", laminas(m.fotos, "assets/politica/", c.nombre)],
+        ["Resultados", resultados(c)],
+      ])}
+    </article>`;
+}
+
 function politico() {
   const metodo = MODOS.politico.estaciones.filter((e) => e.recibe).slice(0, 4);
   const msj = "Hola Vinc, vi tu portafolio político y quiero recibir tu propuesta de campaña";
-  const casos = CASOS.map((c) => `
-    <article class="bloque proyecto vidrio" id="c-${c.id}">
-      <div class="proyecto__info">
-        <p class="sello${c.resultado === "Ganador" ? "" : " sello--plata"}">${c.resultado}</p>
-        <h2>${c.nombre}</h2>
-        <dl class="ficha">
-          <div><dt>Candidatura</dt><dd>${c.cargo}</dd></div>
-          <div><dt>Lugar</dt><dd>${c.lugar}</dd></div>
-          <div><dt>Mi cargo</dt><dd>${c.rol}</dd></div>
-        </dl>
-        ${c.hice ? `<ul class="hice">${c.hice.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
-      </div>
-      <div class="proyecto__obra">${carrete(c.id, c.nombre)}${reel(c.reel, c.nombre)}</div>
-    </article>`).join("");
+  const pedir = `<a class="boton boton--ws" href="${ws(msj)}" target="_blank" rel="noopener">Pedir la propuesta en PDF</a>`;
   return `
-    ${portada("Campañas que se ganan en la calle.", "y también en la pantalla", "Dirección de marketing político con cobertura propia de foto y video.")}
-    <section class="bloque vidrio">
-      <ul class="cifras">
-        <li><b>5</b><span>campañas en 2026</span></li>
-        <li><b>4</b><span>ganadas, entre ellas el Gobierno Regional de Junín</span></li>
-        <li><b>49</b><span>votos separaron a la quinta de la victoria</span></li>
+    <header class="bloque heroe">
+      <div class="pantalla heroe__fondo"><video src="${rutaVideo("augusto-2", "mp4")}" poster="${rutaVideo("augusto-2", "jpg")}" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div>
+        <p class="heroe__sello">Dirección de marketing político</p>
+        <h1>Tu campaña, dirigida y grabada para ganar.</h1>
+        <p class="heroe__bajada">Cuatro de las cinco campañas en las que trabajé en 2026 terminaron en victoria.</p>
+        <p class="heroe__botones">${pedir}<button class="boton" data-ir="marcador">Ver los resultados</button></p>
+      </div>
+      <ul class="heroe__cifras">
+        <li><b>4 de 5</b><span>campañas ganadas</span></li>
+        <li><b>1</b><span>Gobierno Regional: Junín</span></li>
+        <li><b>3</b><span>alcaldías: Chupaca, San Agustín de Cajas y Marco</span></li>
       </ul>
+    </header>
+    <nav class="bloque marcador vidrio" id="marcador" aria-label="Campañas">${CASOS.map((c) => `
+      <button data-ir="c-${c.id}">
+        ${sello(c, "span")}
+        <strong>${c.nombre}</strong>
+        <small>${c.cargo}</small>
+        <b>${pct(c.res.pct)}</b>
+      </button>`).join("")}</nav>
+    ${CASOS.map(caso).join("")}
+    <section class="bloque vidrio">
+      <h2 class="titulo-seccion">Lo que recibe tu campaña</h2>
+      <ul class="pasos">${RECIBE.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ul>
     </section>
-    ${casos}
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Cómo se arma una campaña</h2>
       <ol class="pasos">${metodo.map((e) => `<li><h3>${e.titulo}</h3><p>${e.texto}</p></li>`).join("")}</ol>
@@ -183,7 +291,7 @@ function politico() {
       <h2 class="titulo-seccion">Plan de campaña de 45 días<small>Dirección de marketing, cobertura completa y mis propios equipos.</small></h2>
       <ol class="linea">${PLAN.map(([cuando, titulo, items]) => `
         <li><p class="rotulo">${cuando}</p><h3>${titulo}</h3><ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-      <p style="margin-top:var(--e-4)"><a class="boton boton--ws" href="${ws(msj)}" target="_blank" rel="noopener">Pedir la propuesta en PDF</a></p>
+      <p style="margin-top:var(--e-4)">${pedir}</p>
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Los equipos que llevo</h2>
@@ -194,17 +302,16 @@ function politico() {
 
 /* ---------- Fotografía: álbumes en cuadros; al tocar uno se abre su carrete ---------- */
 function fotografia() {
-  const TAPAS = { "Tránsito": 1 };   // su primera foto repite la portada de «Urbanas»
+  const ORDEN = ["conciertos", "cajas", "sicaya", "transito", "luces", "santiago", "roque", "malessa", "uncp"];
   const series = [
     ...SERIES_NUEVAS.map((s) => ({ ...s, base: "assets/trabajos/" })),
     ...SERIES.map((s) => ({ ...s, base: "assets/fotos/" })),
-  ];
+  ].sort((a, b) => ORDEN.indexOf(a.clave) - ORDEN.indexOf(b.clave));
   const cuadros = series.map((s) => {
-    const tapa = TAPAS[s.titulo] || 0;
     const g = grupo(s.fotos.map(([n]) => ({ src: `${s.base}${n}.webp`, mini: `${s.base}${n}-m.webp`, titulo: `${s.titulo} · ${s.cat}` })));
     return `
-    <button class="album" data-g="${g}" data-i="${tapa}" aria-label="Abrir ${s.titulo}, ${s.fotos.length} fotos">
-      <img src="${s.base}${s.fotos[tapa][0]}-m.webp" alt="" loading="lazy">
+    <button class="album" data-g="${g}" data-i="0" aria-label="Abrir ${s.titulo}, ${s.fotos.length} fotos">
+      <img src="${s.base}${s.fotos[0][0]}-m.webp" alt="" loading="lazy">
       <span>${s.titulo}<small>${s.cat} · ${s.fotos.length} fotos</small></span>
     </button>`;
   }).join("");
@@ -227,7 +334,7 @@ function experiencia() {
     <header class="bloque portada dos vidrio">
       <div>
         <h1>Vincent Vergara</h1>
-        <p class="mano">alias Vinc</p>
+        <p class="mano">Vinc</p>
         <p class="bajada">${X.bio}</p>
       </div>
       <img src="${X.foto}" alt="Vincent Vergara">
@@ -252,6 +359,7 @@ function experiencia() {
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Mi equipo<small>Ficha técnica, abril de 2026</small></h2>
       <ul class="pasos">${EQUIPO.map(([t, l]) => `<li><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ul>
+      <p style="margin-top:var(--e-4)"><a class="boton" href="${ws("Hola Vinc, quiero la ficha técnica de tu equipo")}" target="_blank" rel="noopener">Solicitar ficha técnica</a></p>
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Formación</h2>
@@ -289,8 +397,10 @@ function activarVideos() {
   });
 }
 
+/* un solo video con sonido a la vez */
 document.addEventListener("play", (e) => {
-  $$(".carrete video").forEach((v) => { if (v !== e.target && e.target.closest(".carrete")) v.pause(); });
+  if (!e.target.closest(".cine")) return;
+  $$(".cine video").forEach((v) => { if (v !== e.target) v.pause(); });
 }, true);
 
 /* ---------- deslizar para ver el contacto ---------- */
@@ -331,6 +441,9 @@ function pintar() {
   const clave = location.hash.slice(1);
   const v = VISTAS[clave] ? clave : "digital";
   grupos = [];
+  cines = [];
+  vigiaReels?.disconnect();
+  vigiaReels = null;
   hoja.innerHTML = VISTAS[v][0]();
   document.title = `${VISTAS[v][1]} · Vinc × Kaizen`;
   $$(".menu a").forEach((a) => {
@@ -342,21 +455,24 @@ function pintar() {
   });
   scrollTo({ top: 0, behavior: "instant" });
   activarVideos();
+  activarReels(hoja);
   activarDeslizar();
 }
 addEventListener("hashchange", () => { cerrarVisor(); pintar(); });
 $$("[data-ws]").forEach((a) => (a.href = ws("Hola Vinc, vi tu portafolio y quiero conversar")));
 
 hoja.addEventListener("click", (e) => {
-  const mini = e.target.closest("[data-video]");
-  if (mini) {
-    const caja = mini.closest(".carrete");
-    const v = $("video", caja), base = `assets/carretes/${mini.dataset.video}`;
-    v.poster = `${base}.jpg?v=11.3`;
-    $(".pantalla__fondo", caja).src = v.poster;
-    v.src = `${base}.mp4?v=11.3`;
-    v.play().catch(() => {});
-    $$("[data-video]", caja).forEach((b) => b.setAttribute("aria-current", String(b === mini)));
+  const clip = e.target.closest("[data-clip]");
+  if (clip) return verClip(clip);
+  const pestana = e.target.closest("[role=tab]");
+  if (pestana) {
+    const caja = pestana.closest(".pestanas");
+    $$("[role=tab]", caja).forEach((t) => t.setAttribute("aria-selected", String(t === pestana)));
+    $$("[role=tabpanel]", caja).forEach((p) => {
+      p.hidden = p.id !== pestana.getAttribute("aria-controls");
+      // al salir de una pestaña, sus videos y reels dejan de sonar
+      if (p.hidden) { $$("video", p).forEach((v) => v.pause()); $$("iframe", p).forEach((f) => (f.src = f.src)); }
+    });
     return;
   }
   const vivo = e.target.closest("[data-web]");
@@ -368,16 +484,6 @@ hoja.addEventListener("click", (e) => {
     const caja = vivo.parentElement;
     caja.classList.add("pantalla--viva");
     caja.replaceChildren(marco);
-    return;
-  }
-  const ver = e.target.closest("[data-reel]");
-  if (ver) {
-    const marco = document.createElement("iframe");
-    marco.src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(ver.dataset.reel)}&show_text=false&width=320`;
-    marco.title = `Reel de ${ver.dataset.titulo}`;
-    marco.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-    marco.allowFullscreen = true;
-    ver.replaceWith(marco);
     return;
   }
   const sonido = e.target.closest(".pantalla__sonido");

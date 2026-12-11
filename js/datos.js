@@ -142,13 +142,13 @@ export const MODOS = {
       {
         hora: "22:00", titulo: "La elección", sub: "4 victorias",
         paso: 4,
-        texto: "Cuatro campañas ganadas y una definida por 49 votos.",
-        tags: ["4 victorias", "49 votos", "Valle del Mantaro"],
+        texto: "Cuatro campañas ganadas y una definida por menos de 100 votos.",
+        tags: ["4 victorias", "2.º por menos de 100 votos", "Valle del Mantaro"],
         campanas: [
           ["Neko · J. C. Inga Barrera", "Chupaca", "Ganador", "Jefe de marketing", "https://web.facebook.com/reel/1976975017017148"],
           ["Augusto López Campos", "Cajas", "Ganador", "Jefe de marketing", "https://web.facebook.com/reel/1103331509309877"],
           ["Kenyi Tumialán", "Jauja", "Ganador", "Jefe de marketing", "https://web.facebook.com/reel/1706227390457247"],
-          ["Guillermo Quispe", "Huancavelica", "2.º · 49 votos", "Creador audiovisual", "https://web.facebook.com/reel/1109408071806325"],
+          ["Guillermo Quispe", "Huancavelica", "2.º lugar", "Creador audiovisual", "https://web.facebook.com/reel/1109408071806325"],
           ["Arnoldo Mallma", "Gobierno Regional de Junín", "Ganador", "Marketing", "https://web.facebook.com/reel/1625967485493997"],
         ],
         pose: "victoria", set: "urna", luz: ["#d8fbff", "#1fb6b0"], camara: [0, 1.3, 4.6, 0, 1.2, 0],

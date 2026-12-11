@@ -1,0 +1,2 @@
+/* Generado por scripts/preparar_politica.py */
+export const MATERIAL = {"augusto": {"fotos": ["augusto-fotos-1", "augusto-fotos-2", "augusto-fotos-3", "augusto-fotos-4", "augusto-fotos-5", "augusto-fotos-6", "augusto-fotos-7", "augusto-fotos-8", "augusto-fotos-9", "augusto-fotos-10", "augusto-fotos-11", "augusto-fotos-12"], "piezas": ["augusto-piezas-1", "augusto-piezas-2", "augusto-piezas-3"]}, "quispe": {"piezas": ["quispe-piezas-1", "quispe-piezas-2"]}};

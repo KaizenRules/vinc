@@ -1,46 +1,200 @@
 /* Generado por scripts/preparar_fotos.py: no editar a mano. [archivo, ancho, alto] */
 export const SERIES = [
  {
-  "clave": "luces",
-  "titulo": "Luces",
-  "cat": "Pirotecnia",
+  "clave": "cajas",
+  "titulo": "Avelinos de San Agustín",
+  "cat": "Danza · Cajas",
   "fotos": [
    [
-    "luces-01",
+    "cajas-02",
     720,
     405
    ],
    [
-    "luces-02",
+    "cajas-01",
+    720,
+    480
+   ],
+   [
+    "cajas-04",
     720,
     405
    ],
    [
-    "luces-04",
+    "cajas-07",
     720,
     405
    ],
    [
-    "luces-05",
+    "cajas-06",
+    405,
+    720
+   ],
+   [
+    "cajas-08",
+    480,
+    720
+   ],
+   [
+    "cajas-03",
     720,
     405
    ],
    [
-    "luces-06",
+    "cajas-05",
     720,
     405
    ],
    [
-    "luces-12",
+    "cajas-09",
+    480,
+    720
+   ],
+   [
+    "cajas-10",
     720,
     405
    ]
   ]
  },
  {
+  "clave": "santiago",
+  "titulo": "Santiago",
+  "cat": "Fiesta",
+  "fotos": [
+   [
+    "santiago-11",
+    540,
+    720
+   ],
+   [
+    "santiago-10",
+    720,
+    405
+   ],
+   [
+    "santiago-02",
+    720,
+    405
+   ],
+   [
+    "santiago-06",
+    720,
+    405
+   ],
+   [
+    "santiago-15",
+    720,
+    405
+   ],
+   [
+    "santiago-05",
+    720,
+    480
+   ],
+   [
+    "santiago-12",
+    720,
+    474
+   ],
+   [
+    "santiago-03",
+    405,
+    720
+   ],
+   [
+    "santiago-04",
+    720,
+    405
+   ],
+   [
+    "santiago-07",
+    480,
+    720
+   ],
+   [
+    "santiago-08",
+    480,
+    720
+   ],
+   [
+    "santiago-09",
+    540,
+    720
+   ],
+   [
+    "santiago-13",
+    540,
+    720
+   ],
+   [
+    "santiago-16",
+    405,
+    720
+   ]
+  ]
+ },
+ {
+  "clave": "roque",
+  "titulo": "Roque",
+  "cat": "Procesión",
+  "fotos": [
+   [
+    "roque-01",
+    720,
+    480
+   ],
+   [
+    "roque-06",
+    720,
+    480
+   ],
+   [
+    "roque-08",
+    720,
+    405
+   ],
+   [
+    "roque-09",
+    540,
+    720
+   ],
+   [
+    "roque-07",
+    720,
+    405
+   ],
+   [
+    "roque-10",
+    471,
+    720
+   ],
+   [
+    "roque-02",
+    720,
+    405
+   ],
+   [
+    "roque-03",
+    720,
+    405
+   ],
+   [
+    "roque-04",
+    480,
+    720
+   ],
+   [
+    "roque-05",
+    540,
+    720
+   ]
+  ]
+ },
+ {
   "clave": "transito",
-  "titulo": "Tránsito",
-  "cat": "Retrato urbano",
+  "titulo": "Urban Nights",
+  "cat": "Retrato nocturno",
   "fotos": [
    [
     "transito-01",
@@ -76,110 +230,61 @@ export const SERIES = [
     "transito-06",
     720,
     405
-   ]
-  ]
- },
- {
-  "clave": "santiago",
-  "titulo": "Santiago",
-  "cat": "Fiesta",
-  "fotos": [
+   ],
    [
-    "santiago-02",
+    "transito-03",
     720,
     405
    ],
    [
-    "santiago-06",
-    720,
-    405
-   ],
-   [
-    "santiago-15",
-    720,
-    405
-   ],
-   [
-    "santiago-10",
-    720,
-    405
-   ],
-   [
-    "santiago-05",
-    720,
-    480
-   ],
-   [
-    "santiago-12",
-    720,
-    474
-   ]
-  ]
- },
- {
-  "clave": "cajas",
-  "titulo": "Cajas",
-  "cat": "Danza",
-  "fotos": [
-   [
-    "cajas-02",
-    720,
-    405
-   ],
-   [
-    "cajas-03",
-    720,
-    405
-   ],
-   [
-    "cajas-04",
-    720,
-    405
-   ],
-   [
-    "cajas-07",
-    720,
-    405
-   ],
-   [
-    "cajas-05",
-    720,
-    405
-   ],
-   [
-    "cajas-10",
-    720,
-    405
-   ]
-  ]
- },
- {
-  "clave": "roque",
-  "titulo": "Roque",
-  "cat": "Procesión",
-  "fotos": [
-   [
-    "roque-01",
-    720,
-    480
-   ],
-   [
-    "roque-06",
-    720,
-    480
-   ],
-   [
-    "roque-08",
-    720,
-    405
-   ],
-   [
-    "roque-09",
+    "transito-07",
     540,
     720
    ],
    [
-    "roque-07",
+    "transito-09",
+    720,
+    405
+   ],
+   [
+    "transito-11",
+    540,
+    720
+   ]
+  ]
+ },
+ {
+  "clave": "luces",
+  "titulo": "Luces",
+  "cat": "Pirotecnia",
+  "fotos": [
+   [
+    "luces-01",
+    720,
+    405
+   ],
+   [
+    "luces-02",
+    720,
+    405
+   ],
+   [
+    "luces-04",
+    720,
+    405
+   ],
+   [
+    "luces-05",
+    720,
+    405
+   ],
+   [
+    "luces-06",
+    720,
+    405
+   ],
+   [
+    "luces-12",
     720,
     405
    ]
