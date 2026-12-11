@@ -174,7 +174,7 @@ export const PLANES = [
 ];
 
 /* ---------- Experiencia profesional (del PDF «Portafolio») ---------- */
-const DOC = (img, titulo, cat) => ({ img: `assets/docs/${img}.webp?v=2`, titulo, cat });
+const DOC = (img, titulo, cat) => ({ img: `assets/docs/${img}.webp?v=3`, titulo, cat });
 const IMG = (img, titulo, cat) => ({ img: `assets/img/${img}.webp`, titulo, cat });
 export const EXPERIENCIA = {
   foto: "assets/img/vinc-sobre-mi.webp",
