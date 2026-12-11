@@ -3,103 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Vinc × Kaizen — Un día con Vinc</title>
-  <meta name="description" content="Portafolio interactivo de Vincent Vergara × Kaizen: marketing digital y marketing político. Recorre un día de trabajo, de las 6 de la mañana a la medianoche.">
-  <meta name="theme-color" content="#0c0807">
-  <meta property="og:title" content="Vinc × Kaizen — Un día con Vinc">
-  <meta property="og:description" content="Marketing digital y político que se mide en resultados: 3 de 4 campañas ganadas y 2 récords de ingresantes.">
+  <title>Vinc × Kaizen — Portafolio</title>
+  <meta name="description" content="Portafolio de Vincent Vergara × Kaizen: marketing digital, marketing político, fotografía y video desde Huancayo, Perú.">
+  <meta name="theme-color" content="#e8e9ec">
+  <meta property="og:title" content="Vinc × Kaizen — Portafolio">
+  <meta property="og:description" content="Marketing digital y político que se mide en resultados: 4 campañas ganadas y 2 récords de ingresantes.">
   <meta property="og:image" content="assets/img/vinc-portada.webp">
   <link rel="icon" href="assets/marca/firma-crema.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=5.8">
-  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css?v=11.3">
 </head>
-<body data-modo="digital">
-  <!-- Escena 3D (ocupa toda la pantalla; la persona queda a la derecha) -->
-  <canvas id="lienzo" aria-hidden="true"></canvas>
-  <div class="planos" id="planos" aria-hidden="true"></div>
-  <div class="grano" aria-hidden="true"></div>
-
-  <!-- Entrada: la firma se dibuja y se elige el modo -->
-  <section class="entrada" id="entrada" aria-labelledby="entradaTitulo">
-    <div class="entrada__firma"><img src="assets/marca/firma-crema.png" alt="Firma de Vinc"></div>
-    <p class="entrada__carga" id="carga">Preparando el estudio <span id="cargaPct">0%</span></p>
-    <div class="entrada__eleccion" id="eleccion">
-      <h1 id="entradaTitulo">¿Qué quieres hacer <em>crecer</em>?</h1>
-      <div class="entrada__botones">
-        <button class="eleccion" data-elegir="digital"><span>01</span><b>Mi marca</b><i>Marketing digital</i></button>
-        <button class="eleccion" data-elegir="politico"><span>02</span><b>Mi campaña</b><i>Marketing político</i></button>
-      </div>
-      <p class="entrada__pie">Un día con Vinc · de 06:00 a 00:00</p>
+<body>
+  <!-- Intro «Enfoque»: la imagen va de borrosa a nítida con cada frase -->
+  <section class="intro" id="intro" aria-label="Presentación">
+    <img class="intro__foto" id="introFoto" src="assets/planos/00-foco-completa.webp" alt="Vincent Vergara">
+    <div class="intro__texto" aria-live="polite">
+      <p class="intro__linea">Hay miles de marcas.</p>
+      <p class="intro__linea">Casi todas se ven borrosas.</p>
+      <p class="intro__linea">Yo las pongo en foco.</p>
+      <p class="intro__linea intro__linea--ultima">Mira.</p>
+      <button class="boton intro__entrar" id="entrar">Entrar al portafolio</button>
     </div>
+    <img class="intro__firma" src="assets/marca/firma-crema.png" alt="">
+    <button class="intro__saltar" id="saltar">Saltar</button>
   </section>
+  <div class="portal" id="portal" aria-hidden="true" hidden><i class="portal__vidrio"></i><i class="portal__halo"></i><canvas></canvas></div>
 
-  <!-- Columna de información (izquierda) -->
-  <aside class="columna" id="columna" aria-live="polite">
-    <header class="columna__cab">
-      <a class="marca" href="#" id="irInicio" aria-label="Volver al inicio"><img src="assets/marca/firma-crema.png" alt="Vinc"><span>× Kaizen</span></a>
-      <div class="selector" role="tablist" aria-label="Tipo de marketing">
-        <button role="tab" data-modo="digital" aria-selected="true">Digital</button>
-        <button role="tab" data-modo="politico" aria-selected="false">Político</button>
-        <i class="selector__ficha" aria-hidden="true"></i>
-      </div>
-    </header>
-
-    <div class="estacion" id="estacion">
-      <p class="estacion__hora"><span id="eHora">06:00</span><small id="eSub">Investigación</small></p>
-      <h2 class="estacion__titulo" id="eTitulo">Antes del amanecer</h2>
-      <p class="estacion__texto" id="eTexto"></p>
-      <div class="estacion__extra" id="eExtra"></div>
-      <ul class="estacion__tags" id="eTags"></ul>
-      <div class="estacion__acciones">
-        <button class="boton boton--claro" id="btnObras">Ver trabajos <i>↗</i></button>
-        <a class="boton boton--borde" id="btnWhats" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
+  <aside class="barra vidrio">
+    <a class="barra__marca" href="#digital"><img src="assets/marca/firma-crema.png" alt="Vinc"><span>× Kaizen</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <p class="menu__titulo">Portafolios</p>
+      <a href="#digital" data-vista="digital">Digital</a>
+      <a href="#politico" data-vista="politico">Político</a>
+      <a href="#fotografia" data-vista="fotografia">Fotográfico</a>
+      <p class="menu__titulo">Sobre mí</p>
+      <a href="#experiencia" data-vista="experiencia">Experiencia profesional</a>
+      <a href="#planes" data-vista="planes">Planes</a>
+    </nav>
+    <div class="barra__pie">
+      <p>Huancayo, Perú</p>
+      <a class="boton boton--ws" data-ws target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
     </div>
-
-    <footer class="columna__pie">
-      <ol class="linea" id="linea" aria-label="Horas del día"></ol>
-      <p class="pista"><span></span>Desliza o usa las flechas</p>
-    </footer>
   </aside>
 
-  <!-- Botón global: experiencia profesional -->
-  <button class="btn-exp" id="btnExp" aria-haspopup="dialog" aria-controls="exp"><i aria-hidden="true"></i>Experiencia</button>
+  <main class="hoja" id="hoja" tabindex="-1"></main>
 
-  <!-- Experiencia profesional (pantalla completa, con su propio scroll) -->
-  <section class="exp" id="exp" role="dialog" aria-modal="true" aria-labelledby="expTitulo" aria-hidden="true">
-    <button class="exp__cerrar" id="cerrarExp" aria-label="Cerrar experiencia">×</button>
-    <div class="exp__scroll" id="expScroll"><div class="exp__contenido" id="expContenido"></div></div>
-  </section>
-
-  <!-- HUD de la escena (derecha) -->
-  <div class="hud" aria-hidden="true">
-    <p class="hud__rec"><i></i>REC <span id="hudTc">06:00:00</span></p>
-    <p class="hud__modo" id="hudModo">Marketing digital</p>
-    <p class="hud__n"><b id="hudN">01</b>/<span id="hudT">07</span></p>
-    <p class="hud__ayuda">Arrastra para girar · haz clic en las obras</p>
-    <p class="hud__aviso">Modelo 3D provisional · pronto, Vinc en persona</p>
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
+    <img id="visorImg" alt="">
+    <div class="visor__tira" id="visorTira" hidden></div>
+    <p class="visor__pie"><span id="visorTxt"></span><span id="visorN"></span></p>
+    <button class="visor__nav visor__nav--ant" data-paso="-1" aria-label="Anterior">‹</button>
+    <button class="visor__nav visor__nav--sig" data-paso="1" aria-label="Siguiente">›</button>
+    <button class="visor__cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
   </div>
 
-  <!-- Panel de trabajos -->
-  <section class="obras" id="obras" aria-hidden="true" aria-labelledby="obrasTitulo">
-    <header><p class="etiqueta" id="obrasHora">12:00</p><h3 id="obrasTitulo">Trabajos</h3><button class="cerrar" id="cerrarObras" aria-label="Cerrar">×</button></header>
-    <div class="obras__grilla" id="obrasGrilla"></div>
-  </section>
-  <div class="visor" id="visor" aria-hidden="true" role="dialog" aria-label="Visor de trabajos">
-    <figure class="visor__marco"><img id="visorImg" alt=""></figure>
-    <p class="visor__pie"><span id="visorTxt"></span><span class="visor__n" id="visorN"></span></p>
-    <button class="visor__nav visor__nav--ant" id="visorAnt" aria-label="Trabajo anterior">‹</button>
-    <button class="visor__nav visor__nav--sig" id="visorSig" aria-label="Trabajo siguiente">›</button>
-    <div class="visor__acciones">
-      <button class="visor__btn" id="visorFull" aria-label="Pantalla completa">⛶</button>
-      <button class="visor__btn" id="cerrarVisor" aria-label="Cerrar">×</button>
-    </div>
-  </div>
-
-  <noscript><p style="padding:24px;color:#fff">Este portafolio necesita JavaScript. Escríbeme por WhatsApp: +51 900 935 348</p></noscript>
-  <script type="module" src="js/app.js?v=5.8"></script>
+  <noscript><p style="padding:24px;color:#17181c">Este portafolio necesita JavaScript. Escríbeme por WhatsApp: +51 900 935 348</p></noscript>
+  <script type="module" src="js/portafolio.js?v=11.3"></script>
 </body>
 </html>

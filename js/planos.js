@@ -8,6 +8,13 @@
    - encuadre → object-position en escritorio y en móvil
    - subirMovil → opcional: desplaza la imagen hacia arriba en móvil (p. ej. "-24%")
    - video    → opcional: clip animado con IA; sustituye a las capas
+   - foto     → true: foto real de Vincent (assets/fotos/<id>.webp), sin capas,
+                sin filtros y sin grano; la palabra va delante
+   - plana    → true: imagen entera de una sola capa (portada); se ve como una foto
+   - palabra  → opcional: título gigante DETRÁS de Vinc, en dos partes
+                (["estra", "tegia"]: la segunda va en cursiva). Rumbo editorial, D-009
+   - palabraY → altura de la palabra en escritorio y en móvil (p. ej. ["8%", "14%"])
+   - zoom     → opcional: encuadre más cerrado (1 = lejos, 1.3 = cerca)
    La cámara hace un travelling lento al entrar y sigue al puntero;
    las horas y los textos siguen en la columna (los animamos nosotros).
    Si una estación no tiene plano, vuelve el estudio 3D.
@@ -28,7 +35,7 @@ export class Planos {
       this.#puntero.x = (e.clientX / innerWidth) * 2 - 1;
       this.#puntero.y = (e.clientY / innerHeight) * 2 - 1;
     }, { passive: true });
-    movil.addEventListener("change", () => this.#cache.forEach((el, id) => this.#encuadrar(el)));
+    movil.addEventListener("change", () => this.#cache.forEach((el) => this.#encuadrar(el)));
     if (!reducido) this.#bucle();
   }
 
@@ -41,10 +48,12 @@ export class Planos {
     if (nuevo === this.#actual) return;
     const viejo = this.#actual;
     this.#actual = nuevo;
-    if (viejo) { viejo.classList.remove("activo"); viejo.querySelector("video")?.pause(); }
+    if (viejo) { viejo.classList.remove("activo"); viejo.classList.add("sale"); viejo.querySelector("video")?.pause(); }
     if (nuevo) {
       nuevo.inicio = performance.now();
       if (instantaneo) nuevo.style.transition = "none";
+      // si venía de salir, vuelve sin animación a su posición de entrada
+      if (nuevo.classList.contains("sale")) { nuevo.style.transition = "none"; nuevo.classList.remove("sale"); void nuevo.offsetWidth; nuevo.style.transition = instantaneo ? "none" : ""; }
       nuevo.classList.add("activo");
       if (instantaneo) requestAnimationFrame(() => (nuevo.style.transition = ""));
       nuevo.querySelector("video")?.play().catch(() => {});
@@ -57,12 +66,23 @@ export class Planos {
   #crear(p) {
     if (this.#cache.has(p.id)) return this.#cache.get(p.id);
     const el = document.createElement("div");
-    el.className = "plano";
+    el.className = p.plana ? "plano plano--foto plano--plana" : p.foto ? "plano plano--foto" : "plano";
     el.dataset.encuadre = JSON.stringify(p.encuadre || ["65% 35%", "50% 18%"]);
     el.innerHTML = p.video
       ? `<div class="plano__camara"><video class="plano__capa" src="${p.video}" muted loop playsinline preload="auto"${p.poster ? ` poster="${p.poster}"` : ""}></video></div>`
+      : p.foto
+      ? `<div class="plano__camara"><img class="plano__capa" src="assets/fotos/${p.id}.webp" alt="" decoding="async"></div>`
       : `<div class="plano__camara">${(p.capas || ["fondo", "sujeto"]).map((c) =>
           `<img class="plano__capa plano__${c}" src="${RUTA}${p.id}-${c}.webp" alt="" decoding="async">`).join("")}</div>`;
+    if (p.zoom) el.style.setProperty("--zoom", p.zoom);
+    if (p.palabra && !p.video) {
+      // va dentro de la cámara, entre el fondo y Vinc: la profundidad la ordena el 3D
+      const [a, b = ""] = p.palabra;
+      el.dataset.palabraY = JSON.stringify(p.palabraY || ["8%", "14%"]);
+      el.style.setProperty("--letras", a.length + b.length);
+      el.firstElementChild.insertAdjacentHTML("beforeend",
+        `<div class="plano__palabra" aria-hidden="true"><div class="plano__marco-palabra"><span>${a}<em>${b}</em></span></div></div>`);
+    }
     if (p.empuje) el.dataset.empuje = p.empuje;
     if (p.subirMovil) el.style.setProperty("--sube", p.subirMovil); // en móvil la columna tapa la mitad de abajo
     el.insertAdjacentHTML("beforeend", `<div class="plano__luz"></div><div class="plano__grano"></div>`);
@@ -75,6 +95,7 @@ export class Planos {
   #encuadrar(el) {
     const [esc, mov] = JSON.parse(el.dataset.encuadre);
     el.style.setProperty("--encuadre", movil.matches ? mov : esc);
+    if (el.dataset.palabraY) el.style.setProperty("--palabra-y", JSON.parse(el.dataset.palabraY)[movil.matches ? 1 : 0]);
   }
 
   /* Cámara: travelling de entrada + paralaje del puntero (suavizado). */
@@ -88,6 +109,7 @@ export class Planos {
         const cam = el.firstElementChild;
         // empuje hacia delante (dolly) + leve órbita; el puntero añade ±1,6°
         const empuje = +(el.dataset.empuje || 110);
+        cam.style.setProperty("--acerca", (0.05 * k).toFixed(4));
         cam.style.setProperty("--z", (-70 + empuje * k).toFixed(1) + "px");
         cam.style.setProperty("--giro", (-2.4 + 3.4 * k + pt.ex * 1.6).toFixed(3) + "deg");
         cam.style.setProperty("--incl", (0.8 - 0.8 * k - pt.ey * 1.1).toFixed(3) + "deg");

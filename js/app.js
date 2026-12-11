@@ -3,11 +3,15 @@
    (cada gesto de scroll = una estación completa), línea del día,
    panel de trabajos y visor.
    ========================================================= */
-import { MODOS, PLANES, WHATSAPP, EXPERIENCIA } from "./datos.js?v=5.8";
-import { Escena } from "./escena.js?v=5.8";
-import { Planos } from "./planos.js?v=5.8";
+import { MODOS, PLANES, WHATSAPP, EXPERIENCIA } from "./datos.js?v=8.3";
+import { SERIES } from "./fotos.js?v=8.3";
+import { Escena } from "./escena.js?v=8.3";
+import { Planos } from "./planos.js?v=8.3";
+import { Aurora } from "./aurora.js?v=8.3";
 
 const $ = (s) => document.querySelector(s);
+/* posición del puntero para el brillo del borde de los vidrios (CSS --mx/--my) */
+addEventListener("pointermove", (e) => { const r = document.documentElement.style; r.setProperty("--mx", e.clientX + "px"); r.setProperty("--my", e.clientY + "px"); }, { passive: true });
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let modoClave = "digital", indice = 0, bloqueado = false, iniciado = false, pendiente = null, destino = 0;
 const base = () => (bloqueado ? (pendiente ?? destino) : indice);
@@ -18,6 +22,7 @@ const est = () => modo().estaciones[indice];
 const escena = new Escena($("#lienzo"), (obra) => abrirVisor(obra));
 window.kzEscena = escena; // solo para pruebas desde la consola
 const planos = new Planos($("#planos"));
+const aurora = new Aurora($("#aurora"));
 /* La escena 3D y los planos de imagen siempre se mueven juntos. */
 function irEscena(e, m, instantaneo) {
   escena.irA(e, m, instantaneo); planos.irA(e, instantaneo);
@@ -25,8 +30,36 @@ function irEscena(e, m, instantaneo) {
 }
 const pct = $("#cargaPct");
 escena.cargar((p) => { pct.textContent = Math.min(100, Math.round(p * 100)) + "%"; })
-  .then(() => { $("#entrada").classList.add("lista"); irEscena(est(), modo(), true); })
-  .catch((err) => { console.error(err); $("#entrada").classList.add("lista"); pct.textContent = "sin 3D"; });
+  .then(() => { irEscena(est(), modo(), true); empezarIntro(); })
+  .catch((err) => { console.error(err); pct.textContent = "sin 3D"; empezarIntro(); });
+
+/* ---------- intro: el mensaje del portafolio, frase a frase ---------- */
+const intro = $("#intro"), lineas = [...intro.querySelectorAll(".intro__linea")];
+const TIEMPOS = [3200, 1800, 3800, 3000];
+let introI = -1, introT = null, introFin = false;
+function empezarIntro() {
+  $("#entrada").classList.add("cargada");
+  if (reducido) { terminarIntro(); return; }
+  introT = setTimeout(siguienteIntro, 700);
+}
+function siguienteIntro() {
+  if (introFin) return;
+  clearTimeout(introT); introI++;
+  if (introI >= lineas.length) { terminarIntro(); return; }
+  lineas.forEach((l, k) => { l.classList.toggle("ver", k === introI); l.classList.toggle("fue", k < introI); });
+  intro.style.setProperty("--n", (introI + 1) / lineas.length);
+  aurora.pulso(1);
+  introT = setTimeout(siguienteIntro, TIEMPOS[introI]);
+}
+function terminarIntro() {
+  if (introFin) return;
+  introFin = true; clearTimeout(introT);
+  $("#entrada").classList.add("cargada", "lista");
+  aurora.pulso(1);
+}
+const enIntro = () => !introFin && $("#entrada").classList.contains("cargada");
+$("#saltarIntro").addEventListener("click", (e) => { e.stopPropagation(); terminarIntro(); });
+$("#entrada").addEventListener("click", (e) => { if (enIntro() && !e.target.closest("button")) siguienteIntro(); });
 let tapadoDesde = 0;
 (function bucle(t) {
   // con un plano a la vista el 3D queda oculto: se deja de dibujar tras el fundido (ahorra batería)
@@ -43,25 +76,47 @@ function extraHTML(e) {
   if (e.tarifas) return `<div class="planes">${PLANES.map(([n, p, l]) => `<article><h4>${n}</h4><p><small>S/</small>${p}<small>/mes</small></p><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></article>`).join("")}</div><p class="resultado">O <b>S/ 590 + 10 % del crecimiento</b> de tus ventas: si no creces, no hay comisión.</p>`;
   return "";
 }
+const num = (i) => String(i + 1).padStart(2, "0");
+/* título: cada palabra entra desde una máscara; la última, en cursiva serif */
+function tituloHTML(t) {
+  const p = t.split(" ");
+  return p.map((w, i) => `<span class="pal"><span style="--i:${i}">${i === p.length - 1 && p.length > 1 ? `<em>${w}</em>` : w}</span></span>`).join(" ");
+}
+function pintarMetodo() {
+  const caja = $("#metodo"), m = modo(), e = est();
+  if (caja.dataset.modo !== modoClave) {
+    caja.dataset.modo = modoClave;
+    caja.innerHTML = `<p class="metodo__tit"><span>Método de trabajo</span><b></b></p><ol>${m.metodo.map((x) => `<li><i></i><span>${x}</span></li>`).join("")}</ol>`;
+  }
+  caja.querySelector("b").textContent = `Paso ${e.paso + 1} de ${m.metodo.length} · ${m.metodo[e.paso]}`;
+  caja.querySelector("ol").style.setProperty("--p", e.paso / (m.metodo.length - 1));
+  caja.querySelectorAll("li").forEach((li, i) => { li.classList.toggle("hecho", i < e.paso); li.classList.toggle("actual", i === e.paso); });
+}
 function pintar() {
   const e = est(), m = modo();
-  $("#eHora").textContent = e.hora; $("#eSub").textContent = e.sub;
-  $("#eTitulo").textContent = e.titulo; $("#eTexto").textContent = e.texto;
+  $("#eHora").textContent = num(indice); $("#eSub").textContent = e.sub;
+  $("#eTitulo").innerHTML = tituloHTML(e.titulo); $("#eTitulo").setAttribute("aria-label", e.titulo);
+  $("#eTexto").textContent = e.texto;
   const extra = extraHTML(e); $("#eExtra").innerHTML = extra; $("#eTags").hidden = !!extra;
   $("#eTags").innerHTML = e.tags.map((t) => `<li>${t}</li>`).join("");
+  $("#columna").classList.toggle("con-extra", !!extra);
+  const conRecibe = !!(e.recibe && !extra);
+  $("#eRecibe").hidden = !conRecibe; $("#eTags").classList.toggle("con-recibe", conRecibe);
+  if (conRecibe) $("#eRecibeLista").innerHTML = e.recibe.map((t) => `<li>${t}</li>`).join("");
+  pintarMetodo();
   $("#btnObras").hidden = !e.obras.length;
   const w = $("#btnWhats"); w.href = enlaceWhats(e.mensaje || `Hola Vinc, vi tu portafolio (${m.nombre})`);
   w.textContent = e.mensaje ? "Escríbeme por WhatsApp" : "WhatsApp";
   w.className = e.mensaje ? "boton boton--claro" : "boton boton--borde";
   $("#hudN").textContent = String(indice + 1).padStart(2, "0"); $("#hudT").textContent = String(m.estaciones.length).padStart(2, "0");
-  $("#hudModo").textContent = m.nombre; $("#hudTc").textContent = e.hora + ":00";
+  $("#hudModo").textContent = m.nombre;
   $$linea();
 }
 function $$linea() {
   const ol = $("#linea"), m = modo();
   if (ol.dataset.modo !== modoClave) {
     ol.dataset.modo = modoClave;
-    ol.innerHTML = m.estaciones.map((e, i) => `<li><button data-i="${i}" aria-label="${e.hora} · ${e.titulo}">${e.hora}</button></li>`).join("");
+    ol.innerHTML = m.estaciones.map((e, i) => `<li><button data-i="${i}" aria-label="${e.titulo}">${num(i)}</button></li>`).join("");
   }
   ol.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("actual", i === indice); b.classList.toggle("hecha", i < indice); });
 }
@@ -73,6 +128,9 @@ function ir(nuevo, forzar = false) {
   if (bloqueado) { pendiente = nuevo; return; }
   if (nuevo === indice && !forzar) return;
   bloqueado = true; destino = nuevo;
+  const dir = nuevo >= indice ? 1 : -1;
+  document.body.dataset.dir = dir > 0 ? "adelante" : "atras";
+  viaje(dir);
   const caja = $("#estacion");
   caja.classList.add("sale");
   cerrarObras();
@@ -83,12 +141,18 @@ function ir(nuevo, forzar = false) {
     setTimeout(() => {
       bloqueado = false;
       if (pendiente !== null) { const p = pendiente; pendiente = null; ir(p); }
-    }, reducido ? 50 : 650);
-  }, reducido ? 0 : 380);
+    }, reducido ? 50 : 700);
+  }, reducido ? 0 : 420);
+}
+/* Transición: golpe de luz en la aurora y destello que cruza la pantalla. */
+function viaje(dir) {
+  if (reducido) return;
+  aurora.pulso(dir);
+  const d = $("#destello"); d.classList.remove("ver"); void d.offsetWidth; d.classList.add("ver");
 }
 function cambiarModo(clave) {
   if (clave === modoClave) return;
-  modoClave = clave; document.body.dataset.modo = clave;
+  modoClave = clave; document.body.dataset.modo = clave; aurora.colores();
   document.querySelectorAll(".selector button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === clave)));
   indice = Math.min(indice, modo().estaciones.length - 1);
   ir(indice, true);
@@ -96,10 +160,10 @@ function cambiarModo(clave) {
 
 /* ---------- entrada ---------- */
 document.querySelectorAll("[data-elegir]").forEach((b) => b.addEventListener("click", () => {
-  modoClave = b.dataset.elegir; document.body.dataset.modo = modoClave;
+  modoClave = b.dataset.elegir; document.body.dataset.modo = modoClave; aurora.colores();
   document.querySelectorAll(".selector button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.modo === modoClave)));
   indice = 0; pintar(); irEscena(est(), modo());
-  $("#entrada").classList.add("fuera"); iniciado = true;
+  $("#entrada").classList.add("fuera"); document.body.classList.add("iniciado"); iniciado = true;
 }));
 $("#irInicio").addEventListener("click", (e) => { e.preventDefault(); ir(0); });
 document.querySelectorAll(".selector button").forEach((b) => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
@@ -108,7 +172,7 @@ $("#linea").addEventListener("click", (e) => { const b = e.target.closest("butto
 /* ---------- gestos: rueda, toque y teclado (un gesto = una estación) ---------- */
 let acumulado = 0, ultimoGesto = 0;
 addEventListener("wheel", (e) => {
-  if (!iniciado || visorAbierto() || expAbierta() || e.target.closest(".obras__grilla, .planes")) return;
+  if (!iniciado || visorAbierto() || expAbierta() || fotoAbierta() || e.target.closest(".obras__grilla, .planes")) return;
   e.preventDefault();
   const ahora = performance.now();
   if (ahora - ultimoGesto > 260) acumulado = 0;
@@ -118,15 +182,16 @@ addEventListener("wheel", (e) => {
 let toqueY = null, toqueX = null;
 addEventListener("touchstart", (e) => { if (e.target.closest(".obras__grilla, .planes")) { toqueY = null; return; } toqueY = e.touches[0].clientY; toqueX = e.touches[0].clientX; }, { passive: true });
 addEventListener("touchend", (e) => {
-  if (toqueY === null || !iniciado || visorAbierto() || expAbierta()) return;
+  if (toqueY === null || !iniciado || visorAbierto() || expAbierta() || fotoAbierta()) return;
   const dy = toqueY - e.changedTouches[0].clientY, dx = toqueX - e.changedTouches[0].clientX;
   if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) ir(base() + Math.sign(dy));
   toqueY = null;
 });
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { if (visorAbierto()) cerrarVisor(); else { cerrarObras(); cerrarExp(); } return; }
+  if (enIntro()) { if (e.key === "Escape") terminarIntro(); else if ([" ", "Enter", "ArrowRight", "ArrowDown"].includes(e.key)) { e.preventDefault(); siguienteIntro(); } return; }
+  if (e.key === "Escape") { if (visorAbierto()) cerrarVisor(); else { cerrarObras(); cerrarExp(); cerrarFoto(); } return; }
   if (visorAbierto()) { if (e.key === "ArrowRight") moverVisor(1); if (e.key === "ArrowLeft") moverVisor(-1); e.preventDefault(); return; }
-  if (expAbierta() || !iniciado || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+  if (expAbierta() || fotoAbierta() || !iniciado || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
   if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); ir(base() + 1); }
   if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); ir(base() - 1); }
 });
@@ -135,7 +200,7 @@ addEventListener("keydown", (e) => {
 const panel = $("#obras");
 $("#btnObras").addEventListener("click", () => {
   const e = est();
-  $("#obrasHora").textContent = `${e.hora} · ${e.sub}`; $("#obrasTitulo").textContent = e.titulo;
+  $("#obrasHora").textContent = e.sub; $("#obrasTitulo").textContent = e.titulo;
   $("#obrasGrilla").innerHTML = e.obras.length
     ? e.obras.map((o, i) => `<button class="obra" data-i="${i}"><img src="${o.img}" alt="${o.titulo}"><figcaption><span>${o.cat}</span><b>${o.titulo}</b></figcaption></button>`).join("")
     : `<p class="obras__vacio">Material en preparación.</p>`;
@@ -238,5 +303,33 @@ $("#btnExp").addEventListener("click", abrirExp);
 $("#cerrarExp").addEventListener("click", cerrarExp);
 
 pintar();
+/* ---------- fotografía: series reales, sin recortes ---------- */
+const galeria = $("#galeria");
+const fotoAbierta = () => galeria.classList.contains("abierta");
+const listaSerie = (s) => s.fotos.map(([f]) => ({ img: `assets/fotos/${f}.webp`, titulo: s.titulo, cat: s.cat }));
+/* portada de cada serie para el carrusel: foto y punto de encuadre */
+const PORTADAS = { luces: ["luces-01", "30% 50%"], transito: ["transito-01", "45% 40%"], santiago: ["santiago-02", "50% 40%"], cajas: ["cajas-02", "50% 40%"], roque: ["roque-01", "50% 50%"], malessa: ["malessa-05", "55% 50%"], uncp: ["uncp-01", "70% 55%"] };
+$("#fotoContenido").innerHTML = `
+  <header class="gal__cab"><p class="gal__nombre">Vincent Vergara</p>
+    <nav class="gal__indice" aria-label="Series">${SERIES.map((s) => `<button data-ir="${s.clave}">${s.titulo}</button>`).join("")}</nav></header>
+  <h2 class="gal__titular">Fotografía de fiestas, retratos y noche en los Andes del Perú</h2>
+  <div class="gal__carrusel" id="galCarrusel">${SERIES.map((s, k) => { const [f, pos] = PORTADAS[s.clave]; return `<button class="gal__tarjeta" data-serie="${s.clave}" aria-label="Ver la serie ${s.titulo}"><img src="assets/fotos/${f}.webp" alt="" style="object-position:${pos}"${k > 1 ? ' loading="lazy"' : ""}><span class="gal__pie"><b>${s.titulo}</b><span>${s.cat}</span><span class="gal__tags"><i>${s.fotos.length} fotos</i><i>Ver serie</i></span></span></button>`; }).join("")}</div>
+  <div class="gal__flechas"><button data-mover="-1" aria-label="Serie anterior">‹</button><button data-mover="1" aria-label="Serie siguiente">›</button></div>
+  ${SERIES.map((s) => `<section class="serie" id="serie-${s.clave}"><header><h3>${s.titulo}</h3><span>${s.cat} · ${s.fotos.length} fotos</span></header>
+    <div class="serie__filas">${s.fotos.map(([f, w, h], i) => `<button class="serie__foto" style="--r:${(w / h).toFixed(3)}" data-serie="${s.clave}" data-i="${i}" aria-label="Ver foto ${i + 1} de ${s.titulo}"><img src="assets/fotos/${f}-m.webp" alt="" loading="lazy" width="${w}" height="${h}"></button>`).join("")}</div></section>`).join("")}`;
+$("#fotoContenido").addEventListener("click", (e) => {
+  const ir = e.target.closest("[data-ir]");
+  if (ir) { $(`#serie-${ir.dataset.ir}`).scrollIntoView({ behavior: reducido ? "auto" : "smooth" }); return; }
+  const flecha = e.target.closest("[data-mover]");
+  if (flecha) { const c = $("#galCarrusel"); c.scrollBy({ left: +flecha.dataset.mover * (c.firstElementChild.offsetWidth + 40), behavior: reducido ? "auto" : "smooth" }); return; }
+  const tarjeta = e.target.closest(".gal__tarjeta");
+  if (tarjeta) { const l = listaSerie(SERIES.find((s) => s.clave === tarjeta.dataset.serie)); abrirVisor(l[0], l); return; }
+  const b = e.target.closest(".serie__foto");
+  if (b) { const l = listaSerie(SERIES.find((s) => s.clave === b.dataset.serie)); abrirVisor(l[+b.dataset.i], l); }
+});
+function cerrarFoto() { if (!fotoAbierta()) return; galeria.classList.remove("abierta"); galeria.setAttribute("aria-hidden", "true"); $("#btnFoto").focus({ preventScroll: true }); }
+$("#btnFoto").addEventListener("click", () => { cerrarObras(); cerrarExp(); galeria.classList.add("abierta"); galeria.setAttribute("aria-hidden", "false"); $("#fotoScroll").scrollTop = 0; $("#cerrarFoto").focus({ preventScroll: true }); });
+$("#cerrarFoto").addEventListener("click", cerrarFoto);
+
 // atajo de pruebas en consola: kzEstacion("politico", 4)
-window.kzEstacion = (m, i) => { $("#entrada").classList.add("fuera"); iniciado = true; if (m !== modoClave) { modoClave = m; document.body.dataset.modo = m; } document.querySelectorAll(".selector button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === m))); indice = i; pintar(); irEscena(est(), modo(), true); };
+window.kzEstacion = (m, i) => { terminarIntro(); $("#entrada").classList.add("fuera"); document.body.classList.add("iniciado"); iniciado = true; if (m !== modoClave) { modoClave = m; document.body.dataset.modo = m; aurora.colores(); } document.querySelectorAll(".selector button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === m))); indice = i; pintar(); irEscena(est(), modo(), true); };
