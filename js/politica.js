@@ -12,7 +12,7 @@ export const CASOS = [
   {
     id: "mallma", nombre: "Arnoldo Mallma", cargo: "Gobernador regional de Junín",
     resultado: "Ganador", rol: "Marketing",
-    reels: ["2240759643517835", "1209996651698306", "1625967485493997"].map(reel),
+    reels: ["2240759643517835", "1209996651698306", "1625967485493997", "2379992686149058"].map(reel),
     res: {
       votos: 348908, pct: 54.0, rival: 45.98, ventaja: 51878,
       nota: "Segunda vuelta del 6 de diciembre de 2026. Conteo de la ONPE con el 97,6 % de actas.",
