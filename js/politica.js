@@ -4,9 +4,12 @@
    Videos propios: scripts/preparar_carretes.py (id = carrete).
    Fotos y piezas: scripts/preparar_politica.py.
    Reels: enlaces enviados por Vincent (2026-12-10).
-   Resultados consultados el 2026-12-10; la fuente va junto a cada uno.
+   Resultados verificados en la web oficial de la ONPE el 2026-12-11.
+   La ONPE no tiene enlace directo por distrito: por eso va la ruta a elegir.
    ========================================================= */
 const reel = (n) => `https://www.facebook.com/reel/${n}`;
+const ONPE_MUNICIPAL = "https://resultadohistorico-erm2026.onpe.gob.pe/";
+const ONPE_REGIONAL = "https://resultadoelectoral.onpe.gob.pe/";
 
 export const CASOS = [
   {
@@ -14,9 +17,9 @@ export const CASOS = [
     resultado: "Ganador", rol: "Marketing",
     reels: ["2240759643517835", "1209996651698306", "1625967485493997", "2379992686149058"].map(reel),
     res: {
-      votos: 348908, pct: 54.0, rival: 45.98, ventaja: 51878,
-      nota: "Segunda vuelta del 6 de diciembre de 2026. Conteo de la ONPE con el 97,6 % de actas.",
-      fuente: ["La República", "https://larepublica.pe/politica/2026/12/07/resultados-de-la-segunda-vuelta-regional-en-junin-dante-mallma-auqui-es-el-virtual-gobernador-segun-onpe-hnews-387226"],
+      votos: 353708, pct: 54.19, rival: 45.81, ventaja: 54669, partido: "Alianza para el Progreso", otro: "Podemos Perú",
+      nota: "Segunda vuelta del 6 de diciembre de 2026. Conteo de la ONPE al 11 de diciembre, con el 99,5 % de actas.",
+      onpe: ONPE_REGIONAL, ruta: ["Junín", "Gobernador y vicegobernador"],
     },
   },
   {
@@ -24,9 +27,9 @@ export const CASOS = [
     resultado: "Ganador", rol: "Jefe de marketing",
     reels: ["1976975017017148", "1344769207732720", "2296268947881149", "2076949806278551"].map(reel),
     res: {
-      votos: 10129, pct: 26.4, rival: 24.18, ventaja: 860,
-      nota: "Elecciones del 4 de octubre de 2026, entre 7 candidaturas. Proclamado por el Jurado Electoral.",
-      fuente: ["Trámites Perú", "https://tramitesperu.com/elecciones-2026/resultados-municipales/distrito/chupaca/"],
+      votos: 10129, pct: 26.43, rival: 24.19, ventaja: 860, partido: "Renovación Popular", otro: "Alianza para el Progreso",
+      nota: "Elecciones del 4 de octubre de 2026. Conteo de la ONPE al 100 %.",
+      onpe: ONPE_MUNICIPAL, ruta: ["Junín", "Chupaca", "Chupaca", "Municipal provincial"],
     },
   },
   {
@@ -36,9 +39,9 @@ export const CASOS = [
       "Plan semanal de contenidos", "Asesoría de imagen y comunicación visual"],
     reels: ["1103331509309877", "1049987611207973", "1482793383657857", "2324468035031041"].map(reel),
     res: {
-      votos: 3407, pct: 39.25, rival: 26.93, ventaja: 1069,
-      nota: "Elecciones del 4 de octubre de 2026. Proclamado por el Jurado Electoral.",
-      fuente: ["Trámites Perú", "https://tramitesperu.com/elecciones-2026/resultados-municipales/distrito/san-agustin/"],
+      votos: 3407, pct: 39.25, rival: 26.93, ventaja: 1069, partido: "Alianza para el Progreso", otro: "Podemos Perú",
+      nota: "Elecciones del 4 de octubre de 2026. Conteo de la ONPE al 100 %.",
+      onpe: ONPE_MUNICIPAL, ruta: ["Junín", "Huancayo", "San Agustín", "Municipal distrital"],
     },
   },
   {
@@ -46,9 +49,9 @@ export const CASOS = [
     resultado: "Ganador", rol: "Jefe de marketing",
     reels: ["1706227390457247", "4430965380495686", "4607359292914902", "2797808790602992"].map(reel),
     res: {
-      votos: 354, pct: 34.5, rival: 29.63, ventaja: 50,
-      nota: "Elecciones del 4 de octubre de 2026. Proclamado por el Jurado Electoral.",
-      fuente: ["Trámites Perú", "https://tramitesperu.com/elecciones-2026/resultados-municipales/distrito/marco/"],
+      votos: 354, pct: 34.5, rival: 29.63, ventaja: 50, partido: "Perú Primero", otro: "Alianza para el Progreso",
+      nota: "Elecciones del 4 de octubre de 2026. Conteo de la ONPE al 100 %.",
+      onpe: ONPE_MUNICIPAL, ruta: ["Junín", "Jauja", "Marco", "Municipal distrital"],
     },
   },
   {
@@ -56,9 +59,9 @@ export const CASOS = [
     resultado: "2.º lugar", rol: "Creador audiovisual",
     reels: ["2786211031780439", "1549697059800649", "1556038972452149", "1411636167056234"].map(reel),
     res: {
-      votos: 23724, pct: 32.89, rival: 32.98,
-      nota: "Elecciones del 4 de octubre de 2026, entre 10 candidaturas. Quedó a menos de 100 votos del primer lugar.",
-      fuente: ["Wikipedia", "https://es.wikipedia.org/wiki/Elecciones_municipales_de_Huancavelica_de_2026"],
+      votos: 23724, pct: 32.89, rival: 32.98, diferencia: 68, partido: "Perú Primero", otro: "Alianza para el Progreso",
+      nota: "Elecciones del 4 de octubre de 2026. Conteo de la ONPE al 100 %. Quedó a 68 votos del primer lugar.",
+      onpe: ONPE_MUNICIPAL, ruta: ["Huancavelica", "Huancavelica", "Huancavelica", "Municipal provincial"],
     },
   },
 ];

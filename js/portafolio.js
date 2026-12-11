@@ -1,11 +1,11 @@
 /* Vinc × Kaizen — intro, menú, vistas y visor (v9). Sin librerías. */
 import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=12.1";
-import { SERIES } from "./fotos.js?v=12.3";
-import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=12.1";
-import { PROYECTOS, CINTA, EQUIPO, CORREO, REDES } from "./obras.js?v=12.1";
+import { SERIES } from "./fotos.js?v=13.3";
+import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.4";
+import { PROYECTOS, CINTA, EQUIPO, CORREO, REDES } from "./obras.js?v=14.0";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
-import { CASOS, PLAN, RECIBE } from "./politica.js?v=12.4";
+import { CASOS, PLAN, RECIBE } from "./politica.js?v=14.0";
 import { MATERIAL } from "./politica-img.js?v=12.1";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -182,16 +182,11 @@ function obra(p) {
   return cine(videos, p.titulo) || pantalla(p);
 }
 
-/* si todos sus videos son verticales, la columna del visor se ciñe a ellos */
-function soloVerticales(p) {
-  const videos = [...delCarrete(p.id), ...(p.reels || [])];
-  return videos.length > 0 && videos.every((v) => v.vertical);
-}
-
 function proyecto(p) {
   return `
-  <article class="bloque proyecto vidrio${soloVerticales(p) ? " proyecto--vertical" : ""}" id="p-${p.id}">
+  <article class="bloque proyecto vidrio" id="p-${p.id}">
     <div class="proyecto__info">
+      <img class="proyecto__logo" src="assets/logos/${p.id}.webp" alt="Logotipo de ${p.titulo}" loading="lazy">
       <h2>${p.titulo}</h2>
       <p class="proyecto__meta">${[p.cliente, p.cuando].filter(Boolean).join(" · ")}</p>
       <p class="proyecto__texto">${p.texto}</p>
@@ -217,59 +212,85 @@ const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 const pct = (n) => `${n.toLocaleString("es-ES", { maximumFractionDigits: 1 })}\u00a0%`;
 const sello = (c, etiqueta = "p") => `<${etiqueta} class="sello${c.resultado === "Ganador" ? "" : " sello--plata"}">${c.resultado}</${etiqueta}>`;
 
+const onpe = (c, clase = "") => `<a class="boton boton--onpe ${clase}" href="${c.res.onpe}" target="_blank" rel="noopener">Verificar en la ONPE ↗</a>`;
+const retrato = (c) => `assets/politica/retrato-${c.id}.webp`;
+const dos = (n) => `${n.toLocaleString("es-ES", { minimumFractionDigits: 2 })}\u00a0%`;
+
 function resultados(c) {
   const r = c.res, gano = c.resultado === "Ganador";
   const barra = (quien, valor, clase) => `
-    <li class="${clase}"><span>${quien}</span><i style="--v:${(valor / Math.max(r.pct, r.rival) * 100).toFixed(1)}%"></i><b>${valor.toLocaleString("es-ES", { minimumFractionDigits: 2 })}\u00a0%</b></li>`;
+    <li class="${clase}"><span>${quien}</span><b>${dos(valor)}</b><i style="--v:${(valor / Math.max(r.pct, r.rival) * 100).toFixed(1)}%"></i></li>`;
+  const yo = barra(`${c.nombre} <small>${r.partido}</small>`, r.pct, "yo-barra");
+  const el = barra(`${gano ? "Segundo" : "Primer"} lugar <small>${r.otro}</small>`, r.rival, "");
   return `
     <div class="res">
-      <ul class="res__cifras">
-        <li><b>${miles(r.votos)}</b><span>votos</span></li>
-        <li><b>${pct(r.pct)}</b><span>de los votos válidos</span></li>
-        <li><b>${r.ventaja ? "+" + miles(r.ventaja) : "<100"}</b><span>${r.ventaja ? "votos de ventaja" : "votos de diferencia"}</span></li>
-      </ul>
-      <ul class="res__barras">${gano
-        ? barra(c.nombre, r.pct, "yo-barra") + barra("Segundo lugar", r.rival, "")
-        : barra("Primer lugar", r.rival, "") + barra(c.nombre, r.pct, "yo-barra")}</ul>
-      <p class="res__nota">${r.nota} Fuente: <a href="${r.fuente[1]}" target="_blank" rel="noopener">${r.fuente[0]} ↗</a></p>
+      <div class="res__dona" style="--v:${r.pct}"><p><b>${pct(r.pct)}</b><span>de los votos válidos</span></p></div>
+      <div class="res__detalle">
+        <ul class="res__cifras">
+          <li><b>${miles(r.votos)}</b><span>votos</span></li>
+          <li><b>${r.ventaja ? "+" + miles(r.ventaja) : r.diferencia}</b><span>${r.ventaja ? "votos de ventaja" : "votos de diferencia"}</span></li>
+        </ul>
+        <ul class="res__barras">${gano ? yo + el : el + yo}</ul>
+      </div>
+      <div class="res__acta">
+        <p>Compruébalo en la web oficial eligiendo:</p>
+        <ol class="res__ruta">${r.ruta.map((x) => `<li>${x}</li>`).join("")}</ol>
+        ${onpe(c)}
+        <p class="res__nota">${r.nota}</p>
+      </div>
     </div>`;
 }
-
-/* videos propios del candidato: todos a la vista, como los reels */
-const rejilla = (videos, titulo) => videos.length ? `<div class="reels" style="--n:${videos.length}">${videos.map((x) => `
-  <video src="${rutaVideo(x.n, "mp4")}" poster="${x.mini}" controls playsinline preload="none" aria-label="${titulo}: ${x.titulo}"></video>`).join("")}</div>` : "";
 
 function caso(c) {
   const m = MATERIAL[c.id] || {};
   return `
     <article class="bloque caso vidrio" id="c-${c.id}">
       <header class="caso__cabeza">
+        <img class="caso__foto" src="${retrato(c)}" alt="${c.nombre}" loading="lazy">
         <div>
           ${sello(c)}
           <h2>${c.nombre}</h2>
           <p class="caso__cargo">${c.cargo}</p>
           <p class="caso__rol">Mi cargo: <strong>${c.rol}</strong></p>
+          ${c.hice ? `<ul class="hice hice--filas">${c.hice.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
         </div>
-        <p class="caso__cifra"><b>${miles(c.res.votos)}</b><span>votos · ${pct(c.res.pct)}</span></p>
+        <div class="caso__cifra">
+          <p><b>${miles(c.res.votos)}</b><span>votos · ${pct(c.res.pct)}</span></p>
+          ${onpe(c)}
+        </div>
       </header>
-      ${c.hice ? `<ul class="hice hice--filas">${c.hice.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
       ${pestanas([
         ["Reels", `<div class="reels">${c.reels.map(marcoFb).join("")}</div>`],
-        ["Videos", rejilla(delCarrete(c.id), c.nombre)],
-        ["Piezas", laminas(m.piezas, "assets/politica/", c.nombre, "laminas--enteras")],
-        ["Fotografías", laminas(m.fotos, "assets/politica/", c.nombre)],
+        ["Fotografías", laminas(m.fotos, "assets/politica/", c.nombre, "collage")],
         ["Resultados", resultados(c)],
       ])}
     </article>`;
 }
 
+const ICONOS = {
+  brujula: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  camara: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  agenda: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+  diana: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  lente: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5M12 21v-5M3 12h5"/>',
+  sonido: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  luz: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.4-1 2.5H9c0-1.1-.3-1.8-1-2.5A6 6 0 0 1 12 3z"/>',
+  laptop: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>',
+};
+const icono = (n) => `<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n]}</svg>`;
+const ficha = `<a class="boton boton--acento" href="assets/ficha-tecnica-equipos.pdf" target="_blank" rel="noopener">Ver la ficha técnica de equipos (PDF)</a>`;
+const DIAS = [7, 7, 21, 10];   // duración de cada fase del plan
+
 function politico() {
   const metodo = MODOS.politico.estaciones.filter((e) => e.recibe).slice(0, 4);
   const msj = "Hola Vinc, vi tu portafolio político y quiero recibir tu propuesta de campaña";
   const pedir = `<a class="boton boton--ws" href="${ws(msj)}" target="_blank" rel="noopener">Pedir la propuesta en PDF</a>`;
+  const portadaVideo = matchMedia("(max-width: 820px)").matches ? "portada-v" : "portada";
   return `
     <header class="bloque heroe">
-      <div class="pantalla heroe__fondo"><video src="${rutaVideo("augusto-2", "mp4")}" poster="${rutaVideo("augusto-2", "jpg")}" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="pantalla heroe__fondo"><video src="${rutaVideo(portadaVideo, "mp4")}" poster="${rutaVideo(portadaVideo, "jpg")}" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
       <div>
         <p class="heroe__sello">Dirección de marketing político</p>
         <h1>Tu campaña, dirigida y grabada para ganar.</h1>
@@ -284,6 +305,7 @@ function politico() {
     </header>
     <nav class="bloque marcador vidrio" id="marcador" aria-label="Campañas">${CASOS.map((c) => `
       <button data-ir="c-${c.id}">
+        <img src="${retrato(c)}" alt="" loading="lazy">
         ${sello(c, "span")}
         <strong>${c.nombre}</strong>
         <small>${c.cargo}</small>
@@ -292,28 +314,34 @@ function politico() {
     ${CASOS.map(caso).join("")}
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Lo que recibe tu campaña</h2>
-      <ul class="pasos">${RECIBE.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ul>
+      <ul class="recibe">${RECIBE.map(([t, d], i) => `<li>${icono(["brujula", "camara", "reloj", "agenda", "persona", "diana"][i])}<h3>${t}</h3><p>${d}</p></li>`).join("")}</ul>
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Cómo se arma una campaña</h2>
-      <ol class="pasos">${metodo.map((e) => `<li><h3>${e.titulo}</h3><p>${e.texto}</p></li>`).join("")}</ol>
+      <ol class="metodo">${metodo.map((e, i) => `
+        <li><span class="metodo__n">${i + 1}</span><h3>${e.titulo}</h3><p class="metodo__sub">${e.sub}</p><p>${e.texto}</p>
+          <ul>${e.recibe.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ol>
     </section>
-    <section class="bloque vidrio" id="plan">
-      <h2 class="titulo-seccion">Plan de campaña de 45 días<small>Dirección de marketing, cobertura completa y mis propios equipos.</small></h2>
-      <ol class="linea">${PLAN.map(([cuando, titulo, items]) => `
-        <li><p class="rotulo">${cuando}</p><h3>${titulo}</h3><ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-      <p style="margin-top:var(--e-4)">${pedir}</p>
+    <section class="bloque plan45" id="plan">
+      <div class="plan45__cabeza">
+        <p class="plan45__cifra"><b>45</b><span>días</span></p>
+        <div><h2>Plan de campaña</h2><p>Dirección de marketing, cobertura completa y mis propios equipos.</p></div>
+        ${pedir}
+      </div>
+      <ol class="plan45__fases">${PLAN.map(([cuando, titulo, items], i) => `
+        <li style="--d:${DIAS[i]}"><i></i><p class="plan45__cuando">${cuando}</p><h3>${titulo}</h3><ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ol>
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Los equipos que llevo</h2>
-      <ul class="pasos">${EQUIPO.map(([t, l]) => `<li><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ul>
+      <ul class="recibe equipos">${EQUIPO.map(([t, l], i) => `<li>${icono(["camara", "lente", "sonido", "luz", "laptop"][i])}<h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ul>
+      <p class="equipos__boton">${ficha}</p>
     </section>
     ${cierre("¿Postulas o asesoras a un candidato?", msj)}`;
 }
 
 /* ---------- Fotografía: álbumes en cuadros; al tocar uno se abre su carrete ---------- */
 function fotografia() {
-  const ORDEN = ["conciertos", "cajas", "sicaya", "transito", "luces", "santiago", "roque", "malessa", "uncp"];
+  const ORDEN = ["papillon", "dorian", "bareto", "conciertos", "cajas", "sicaya", "transito", "luces", "santiago", "roque", "malessa", "uncp"];
   const series = [
     ...SERIES_NUEVAS.map((s) => ({ ...s, base: "assets/trabajos/" })),
     ...SERIES.map((s) => ({ ...s, base: "assets/fotos/" })),
@@ -347,6 +375,10 @@ function experiencia() {
         <h1>Vincent Vergara</h1>
         <p class="mano">Vinc</p>
         <p class="bajada">${X.bio}</p>
+        <p class="proyecto__enlaces">
+          <a class="boton boton--acento" href="assets/cv-vincent-vergara.pdf" download>Descargar mi CV documentado (PDF)</a>
+          <a class="boton" href="https://www.linkedin.com/in/vincentvy65/" target="_blank" rel="noopener">Mi LinkedIn ↗</a>
+        </p>
       </div>
       <img src="${X.foto}" alt="Vincent Vergara">
     </header>
@@ -370,7 +402,7 @@ function experiencia() {
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Mi equipo<small>Ficha técnica, abril de 2026</small></h2>
       <ul class="pasos">${EQUIPO.map(([t, l]) => `<li><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ul>
-      <p style="margin-top:var(--e-4)"><a class="boton" href="${ws("Hola Vinc, quiero la ficha técnica de tu equipo")}" target="_blank" rel="noopener">Solicitar ficha técnica</a></p>
+      <p style="margin-top:var(--e-4)">${ficha}</p>
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Formación</h2>

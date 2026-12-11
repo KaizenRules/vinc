@@ -15,11 +15,14 @@ export const PROYECTOS = [
   },
   {
     id: "upg-fca", titulo: "Posgrado en Administración", posgrado: true,
-    reels: [{ tipo: "fb", url: "https://www.facebook.com/reel/2290123168147670", titulo: "Reel de admisión", vertical: true }],
+    reels: [
+      ["1602532170766452", "Maestría GPC"], ["2290123168147670", "Maestría AEE"], ["773549041984536", "Maestría FIN"],
+      ["706127055891368", "ADMI privado"], ["4453623921567225", "ADMI público"],
+    ].map(([id, titulo], i) => ({ tipo: "fb", url: `https://www.facebook.com/reel/${id}`, titulo, mini: `assets/trabajos/upg-fca-reel-${i + 1}.webp`, vertical: true })),
     cliente: "UNCP · Huancayo", cuando: "2024 – 2026",
     texto: "Estrategia de marketing digital para la admisión de maestrías y doctorado: videos de campaña, pauta, brochures, calendarios y piezas para WhatsApp.",
     resultado: "Resolución de reconocimiento por récord histórico de ingresantes con trafficking digital (2024).",
-    enlaces: [["Ver la página", "https://www.facebook.com/profile.php?id=61576979813434"]],
+    enlaces: [["Ver la página", "https://www.facebook.com/upg.administracion.uncp"]],
   },
   {
     id: "upg-fic", titulo: "Posgrado en Ingeniería Civil", posgrado: true, cliente: "UNCP · Huancayo", cuando: "2026",
@@ -47,21 +50,22 @@ export const PROYECTOS = [
     texto: "Idea, grabación y edición de videos: la campaña de Santiago en redes y el aniversario número 18 de la clínica.",
     reels: [
       { tipo: "tt", id: "7530032929767066885", titulo: "Reel de Santiago", mini: "assets/trabajos/hys-2-m.webp", vertical: true },
-      { tipo: "fuera", url: "https://www.tiktok.com/@clinicahys", titulo: "Más reels", mini: "assets/trabajos/hys-1-m.webp", vertical: true },
+      { tipo: "fuera", url: "https://www.tiktok.com/@hyssaludocupacional", titulo: "Más reels", mini: "assets/trabajos/hys-1-m.webp", vertical: true },
     ],
   },
   {
     id: "vidacplus", titulo: "Vida C Plus", cliente: "Homeopáticos · Audiovisual",
     texto: "Videos de campaña y tráfico pagado para sus productos.",
-    reels: [{ tipo: "tt", id: "7434586212414934327", titulo: "Reel en TikTok", mini: "assets/trabajos/vidacplus-1-m.webp", vertical: true }],
+    reels: [{ tipo: "fuera", url: "https://www.tiktok.com/@vidacplus", titulo: "Videos en TikTok", mini: "assets/trabajos/vidacplus-1-m.webp", vertical: true }],
   },
 ];
 
 /* contacto: dejar CORREO vacío muestra el número de WhatsApp */
 export const CORREO = "";
-/* [sigla, nombre, enlace] — enlace vacío = WhatsApp. Faltan LinkedIn, Instagram y TikTok. */
+/* [sigla, nombre, enlace] — enlace vacío = WhatsApp. Faltan Instagram y TikTok. */
 export const REDES = [
   ["Bē", "Behance", "https://www.behance.net/vincentvergara5"],
+  ["in", "LinkedIn", "https://www.linkedin.com/in/vincentvy65/"],
   ["Wa", "WhatsApp", ""],
 ];
 
