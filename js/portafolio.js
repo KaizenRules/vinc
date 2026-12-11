@@ -134,6 +134,7 @@ let nPestanas = 0;
 function pestanas(lista) {
   const hay = lista.filter(([, html]) => html);
   if (!hay.length) return "";
+  if (hay.length === 1) return hay[0][1];   // una sola cosa no necesita pestañas
   const k = nPestanas++;
   return `
     <div class="pestanas">
@@ -181,9 +182,15 @@ function obra(p) {
   return cine(videos, p.titulo) || pantalla(p);
 }
 
+/* si todos sus videos son verticales, la columna del visor se ciñe a ellos */
+function soloVerticales(p) {
+  const videos = [...delCarrete(p.id), ...(p.reels || [])];
+  return videos.length > 0 && videos.every((v) => v.vertical);
+}
+
 function proyecto(p) {
   return `
-  <article class="bloque proyecto vidrio" id="p-${p.id}">
+  <article class="bloque proyecto vidrio${soloVerticales(p) ? " proyecto--vertical" : ""}" id="p-${p.id}">
     <div class="proyecto__info">
       <h2>${p.titulo}</h2>
       <p class="proyecto__meta">${[p.cliente, p.cuando].filter(Boolean).join(" · ")}</p>
@@ -228,6 +235,10 @@ function resultados(c) {
     </div>`;
 }
 
+/* videos propios del candidato: todos a la vista, como los reels */
+const rejilla = (videos, titulo) => videos.length ? `<div class="reels" style="--n:${videos.length}">${videos.map((x) => `
+  <video src="${rutaVideo(x.n, "mp4")}" poster="${x.mini}" controls playsinline preload="none" aria-label="${titulo}: ${x.titulo}"></video>`).join("")}</div>` : "";
+
 function caso(c) {
   const m = MATERIAL[c.id] || {};
   return `
@@ -244,7 +255,7 @@ function caso(c) {
       ${c.hice ? `<ul class="hice hice--filas">${c.hice.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
       ${pestanas([
         ["Reels", `<div class="reels">${c.reels.map(marcoFb).join("")}</div>`],
-        ["Videos", cine(delCarrete(c.id), c.nombre)],
+        ["Videos", rejilla(delCarrete(c.id), c.nombre)],
         ["Piezas", laminas(m.piezas, "assets/politica/", c.nombre, "laminas--enteras")],
         ["Fotografías", laminas(m.fotos, "assets/politica/", c.nombre)],
         ["Resultados", resultados(c)],
@@ -399,8 +410,8 @@ function activarVideos() {
 
 /* un solo video con sonido a la vez */
 document.addEventListener("play", (e) => {
-  if (!e.target.closest(".cine")) return;
-  $$(".cine video").forEach((v) => { if (v !== e.target) v.pause(); });
+  if (!e.target.closest(".cine, .reels")) return;
+  $$(".cine video, .reels video").forEach((v) => { if (v !== e.target) v.pause(); });
 }, true);
 
 /* ---------- deslizar para ver el contacto ---------- */
