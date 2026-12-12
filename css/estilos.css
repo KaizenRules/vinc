@@ -586,7 +586,7 @@ h3 { font-size: 1.05rem; }
 }
 
 /* tarjeta de contacto en la barra lateral (solo en pantallas de escritorio con altura suficiente) */
-.barra__tarjeta { margin-top: auto; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--e-2); align-items: center; padding: var(--e-2); border-radius: 18px; background: rgba(255, 255, 255, .62); box-shadow: var(--sombra); }
+.barra__tarjeta { margin-top: var(--e-3); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--e-2); align-items: center; padding: var(--e-2); border-radius: 18px; background: rgba(255, 255, 255, .62); box-shadow: var(--sombra); }
 .barra__tarjeta img { width: 56px; height: 56px; object-fit: cover; border-radius: 14px; }
 .barra__tarjeta p { margin: 0; line-height: 1.25; }
 .barra__tarjeta b { display: block; font-size: .95rem; color: var(--tinta); }
@@ -598,3 +598,28 @@ h3 { font-size: 1.05rem; }
 .barra__libre { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: .78rem; color: var(--gris); }
 .barra__libre i { width: 8px; height: 8px; border-radius: 50%; background: #2fb36a; box-shadow: 0 0 0 3px rgba(47, 179, 106, .22); }
 @media (max-width: 1000px), (max-height: 720px) { .barra__tarjeta { display: none; } }
+
+/* reconocimientos en la barra lateral: cuatro documentos y enlace a la sección completa */
+.barra__cert { display: block; margin-top: auto; padding: var(--e-2); border-radius: 18px; background: rgba(255, 255, 255, .62); box-shadow: var(--sombra); text-decoration: none; color: var(--tinta); }
+.barra__cert .menu__titulo { margin: 0 0 var(--e-2); padding: 0; }
+.barra__cert__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.barra__cert__fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid rgba(0, 0, 0, .08); }
+.barra__cert__ver { display: block; margin-top: var(--e-2); font-size: .8rem; line-height: 1.3; color: var(--gris); }
+.barra__cert__ver b { color: var(--tinta); }
+.barra__cert__ver i { display: block; margin-top: 2px; font-style: normal; font-weight: 500; color: var(--acento); }
+.barra__cert:hover .barra__cert__ver i { text-decoration: underline; }
+@media (max-width: 1000px), (max-height: 820px) { .barra__cert { display: none; } }
+@media (max-height: 820px) { .barra__tarjeta { margin-top: auto; } }
+
+/* versión compacta: cuatro documentos en fila y la tarjeta sin foto */
+.barra__cert__fotos { grid-template-columns: repeat(4, 1fr); }
+.barra__cert__fotos img { aspect-ratio: 3 / 4; }
+.barra__tarjeta { grid-template-columns: 1fr; }
+/* alturas: con poca altura se muestran los reconocimientos; la tarjeta de contacto, solo con más */
+@media (max-height: 940px) { .barra__tarjeta { display: none; } }
+@media (max-height: 820px) and (min-height: 781px) { .barra__cert { display: block; } }
+@media (max-height: 780px) { .barra__cert { display: none; } }
+@media (min-height: 861px) and (max-height: 940px) {
+  .barra__cert__fotos { grid-template-columns: 1fr 1fr; }
+  .barra__cert__fotos img { aspect-ratio: 4 / 3; }
+}
