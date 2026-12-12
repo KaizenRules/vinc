@@ -381,22 +381,32 @@ function politico() {
 
 /* ---------- Fotografía: álbumes en cuadros; al tocar uno se abre su carrete ---------- */
 function fotografia() {
-  const ORDEN = ["papillon", "dorian", "bareto", "corazon", "cajas", "sicaya", "transito", "luces", "santiago", "roque", "malessa", "uncp"];
+  const SEGMENTOS = [
+    ["Conciertos", ["papillon", "dorian", "bareto", "corazon"]],
+    ["Coberturas", ["cajas", "sicaya", "santiago", "roque", "luces", "uncp"]],
+    ["Street y retrato", ["transito", "malessa"]],
+  ];
   const series = [
     ...SERIES_NUEVAS.map((s) => ({ ...s, base: "assets/trabajos/" })),
     ...SERIES.map((s) => ({ ...s, base: "assets/fotos/" })),
-  ].sort((a, b) => ORDEN.indexOf(a.clave) - ORDEN.indexOf(b.clave));
-  const cuadros = series.map((s) => {
+  ];
+  const listado = SEGMENTOS.flatMap(([, claves]) => claves);
+  const resto = series.map((s) => s.clave).filter((c) => !listado.includes(c));   // un álbum nuevo sin segmento cae en Coberturas
+  const cuadro = (s) => {
     const g = grupo(s.fotos.map(([n]) => ({ src: `${s.base}${n}.webp`, mini: `${s.base}${n}-m.webp`, titulo: `${s.titulo} · ${s.cat}` })));
     return `
     <button class="album" data-g="${g}" data-i="0" aria-label="Abrir ${s.titulo}, ${s.fotos.length} fotos">
       <img src="${s.base}${s.fotos[0][0]}-m.webp" alt="" loading="lazy">
       <span>${s.titulo}<small>${s.cat} · ${s.fotos.length} fotos</small></span>
     </button>`;
-  }).join("");
+  };
+  const segmentos = SEGMENTOS.map(([nombre, claves], n) => {
+    const lista = (n === 1 ? [...claves, ...resto] : claves).map((c) => series.find((s) => s.clave === c)).filter(Boolean);
+    return [nombre, `<div class="albumes albumes--${lista.length}">${lista.map(cuadro).join("")}</div>`];
+  });
   return `
     ${portada("Lo que vives hoy, lo recuerdas siempre.", "Hay noches que merecen quedarse.", "Yo solo quiero guardarlas como fueron: la luz, la gente y ese instante que no vuelve.", "Me especializo en fotografía tradicional documental, retratos y street photography.")}
-    <section class="bloque vidrio albumes">${cuadros}</section>
+    <section class="bloque vidrio vitrina segmentos">${pestanas(segmentos)}</section>
     ${cierre("¿Quieres fotos que se sientan?", "Hola Vinc, vi tu portafolio fotográfico y quiero cotizar una sesión")}`;
 }
 
