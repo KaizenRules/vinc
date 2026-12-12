@@ -400,6 +400,23 @@ function docs(lista) {
   return `<div class="docs">${lista.map((d, i) => `<button data-g="${g}" data-i="${i}" aria-label="Ampliar ${d.titulo}"><img src="${d.img}" alt="${d.titulo}" loading="lazy"></button>`).join("")}</div>`;
 }
 
+/* barra lateral: certificados y reconocimientos en filas, del más nuevo al más antiguo; al tocar uno se abre ampliado */
+let listaBarra = [];
+(function barraCertificados() {
+  const ul = document.getElementById("barraCert");
+  if (!ul) return;
+  const orden = [...X.premiosImg, ...X.certificados].sort((a, b) => (b.anio || 0) - (a.anio || 0));
+  listaBarra = orden.map((d) => ({ src: d.img, titulo: d.titulo }));
+  grupos = [listaBarra];   // el grupo 0 es siempre la lista de la barra
+  const g = 0;
+  ul.innerHTML = orden.map((d, i) => `<li><button type="button" data-g="${g}" data-i="${i}" aria-label="Ver ${d.titulo}"><b>${d.anio || "—"}</b><span>${d.titulo}</span></button></li>`).join("");
+})();
+
+document.getElementById("barraCert")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-g]");
+  if (b) abrirVisor(0, Number(b.dataset.i), b);
+});
+
 /* galería de premios: fotos grandes, del año más reciente al más antiguo (sin año, al final) */
 function galeriaPremios(lista) {
   const orden = [...lista].sort((a, b) => (b.anio || 0) - (a.anio || 0));
@@ -664,7 +681,7 @@ const hoja = $("#hoja");
 function pintar() {
   const clave = location.hash.slice(1);
   const v = VISTAS[clave] ? clave : "digital";
-  grupos = [];
+  grupos = [listaBarra];
   cines = [];
   vigiaReels?.disconnect();
   vigiaReels = null;
