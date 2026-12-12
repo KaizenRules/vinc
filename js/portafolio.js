@@ -1,7 +1,7 @@
 /* Vinc × Kaizen — intro, menú, vistas y visor (v9). Sin librerías. */
 import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
-import { SERIES } from "./fotos.js?v=13.3";
-import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.4";
+import { SERIES } from "./fotos.js?v=13.4";
+import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.5";
 import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.3";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
@@ -375,7 +375,7 @@ function politico() {
 
 /* ---------- Fotografía: álbumes en cuadros; al tocar uno se abre su carrete ---------- */
 function fotografia() {
-  const ORDEN = ["papillon", "dorian", "bareto", "conciertos", "cajas", "sicaya", "transito", "luces", "santiago", "roque", "malessa", "uncp"];
+  const ORDEN = ["papillon", "dorian", "bareto", "corazon", "cajas", "sicaya", "transito", "luces", "santiago", "roque", "malessa", "uncp"];
   const series = [
     ...SERIES_NUEVAS.map((s) => ({ ...s, base: "assets/trabajos/" })),
     ...SERIES.map((s) => ({ ...s, base: "assets/fotos/" })),
