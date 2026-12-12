@@ -2,7 +2,7 @@
 import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
 import { SERIES } from "./fotos.js?v=13.3";
 import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.4";
-import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=15.7";
+import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.1";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
 import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
@@ -203,6 +203,7 @@ function proyecto(p) {
       <p class="proyecto__meta">${[p.cliente, p.cuando].filter(Boolean).join(" · ")}</p>
       <p class="proyecto__texto">${p.texto}</p>
       ${p.posgrado ? `<ul class="hice"><li>Videos de campaña</li><li>Flyers y piezas gráficas</li><li>Campaña de marketing digital</li></ul>` : ""}
+      ${p.kpis ? `<ul class="kpis">${p.kpis.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : ""}
       ${p.cifra ? `<p class="proyecto__cifra"><b>${p.cifra[0]}</b><span>${p.cifra[1]}</span></p>` : ""}
       ${p.resultado ? `<p class="proyecto__resultado">${p.resultado}</p>` : ""}
       ${p.enlaces ? `<p class="proyecto__enlaces">${p.enlaces.map(([t, u]) => `<a class="boton" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</p>` : ""}
