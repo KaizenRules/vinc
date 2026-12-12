@@ -475,7 +475,7 @@ document.addEventListener("click", (e) => {
   const baja = e.target.closest("[data-baja]");
   if (baja) return void document.getElementById(baja.dataset.baja)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
   const ir = e.target.closest("[data-ir]");
-  if (ir) location.hash = ir.dataset.ir;
+  if (ir && VISTAS[ir.dataset.ir]) location.hash = ir.dataset.ir;   // solo si es una sección; lo demás es un salto dentro de la página
 });
 
 function experiencia() {
@@ -750,8 +750,9 @@ hoja.addEventListener("click", (e) => {
   const ir = e.target.closest("[data-ir]");
   if (ir) {
     const destino = document.getElementById(ir.dataset.ir);
+    if (!destino) return;
     const barra = innerWidth <= 820 ? $(".barra").offsetHeight : 0;
-    scrollTo({ top: destino.getBoundingClientRect().top + scrollY - barra, behavior: quieto ? "instant" : "smooth" });
+    scrollTo({ top: destino.getBoundingClientRect().top + scrollY - barra - 56, behavior: quieto ? "instant" : "smooth" });
     return;
   }
   const foto = e.target.closest("[data-g]");
