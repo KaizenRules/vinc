@@ -18,7 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=17.9">
+  <script>try { if (localStorage.tema === "noche") document.documentElement.dataset.tema = "noche"; } catch {}</script>
+  <link rel="stylesheet" href="css/estilos.css?v=18.0">
 </head>
 <body>
   <!-- Intro «Enfoque»: la imagen va de borrosa a nítida con cada frase -->
@@ -38,6 +39,7 @@
 
   <aside class="barra vidrio">
     <a class="barra__marca" href="intro.html" aria-label="Volver al inicio"><img src="assets/marca/firma-crema.png" alt="Vinc"><span>× Kaizen</span></a>
+    <button type="button" class="tema" id="tema" aria-label="Cambiar entre claro y oscuro" title="Claro u oscuro"></button>
     <nav class="menu" aria-label="Secciones">
       <p class="menu__titulo">Portafolios</p>
       <a href="#digital" data-vista="digital">Digital</a>
@@ -72,6 +74,14 @@
     <button class="visor__cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
   </div>
 
+  <script>
+    document.getElementById("tema").addEventListener("click", () => {
+      const r = document.documentElement, noche = r.dataset.tema !== "noche";
+      if (noche) r.dataset.tema = "noche"; else delete r.dataset.tema;
+      try { localStorage.tema = noche ? "noche" : "claro"; } catch {}
+      document.querySelector('meta[name="theme-color"]').content = noche ? "#05071a" : "#e8e9ec";
+    });
+  </script>
   <noscript><p style="padding:24px;color:#17181c">Este portafolio necesita JavaScript. Escríbeme por WhatsApp: +51 900 935 348</p></noscript>
   <script type="module" src="js/portafolio.js?v=18.8"></script>
 </body>

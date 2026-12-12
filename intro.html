@@ -329,7 +329,7 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
     clearTimeout(reloj);
     if (entrando) return;
     entrando = true;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return void (location.href = destino);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("noche")) return void (location.href = destino);
     revelar();
   }
   async function revelar() {
@@ -526,10 +526,13 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
   }
 
   const modo = document.getElementById("modo");
+  const tema = (noche) => { document.body.classList.toggle("noche", noche); modo.textContent = noche ? "Ver en claro" : "Ver en oscuro"; };
+  try { tema(localStorage.tema === "noche"); } catch {}
   modo.addEventListener("click", () => {
-    const noche = document.body.classList.toggle("noche");
-    modo.textContent = noche ? "Ver en claro" : "Ver en oscuro";
+    tema(!document.body.classList.contains("noche"));
+    try { localStorage.tema = document.body.classList.contains("noche") ? "noche" : "claro"; } catch {}
   });
+  addEventListener("pageshow", () => { try { tema(localStorage.tema === "noche"); } catch {} });
 </script>
 </body>
 </html>
