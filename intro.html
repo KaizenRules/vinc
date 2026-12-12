@@ -131,6 +131,14 @@ nav a:hover, nav a:focus-visible { background: var(--acento); color: #fff; trans
 @keyframes escribir { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .paso--digital .l { opacity: 1; } }
+.ficha-prog { position: absolute; z-index: 8; left: 50%; bottom: 7%; translate: -50% 0; width: min(92vw, 380px); padding: 18px 20px; border-radius: 22px; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); box-shadow: 0 24px 60px -18px rgba(20,30,90,.55); color: #10131f; }
+body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
+.ficha-prog[hidden] { display: none; }
+.ficha-prog h2 { font-size: 1.15rem; margin: 0 0 4px; } .ficha-prog p { margin: 0 0 12px; font-size: .9rem; opacity: .8; }
+.ficha-prog__barra { height: 10px; border-radius: 99px; background: rgba(36,71,255,.15); overflow: hidden; }
+.ficha-prog__barra i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--acento); transition: width .7s cubic-bezier(.2,.8,.2,1); }
+.ficha-prog b { display: block; margin-top: 6px; font-size: 1.5rem; color: var(--acento); }
+.ficha-prog button { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 1.4rem; cursor: pointer; color: inherit; }
 </style>
 </head>
 <body>
@@ -147,19 +155,21 @@ nav a:hover, nav a:focus-visible { background: var(--acento); color: #fff; trans
   <canvas class="actor" aria-hidden="true"></canvas>
   <svg class="orbita orbita--frente" aria-hidden="true"><path></path></svg>
   <ul class="skills" aria-label="Programas que domino">
-    <li style="--b:#001e36;--c:#31a8ff" title="Photoshop"><i>Ps</i><span>Photoshop</span></li>
-    <li style="--b:#330000;--c:#ff9a00" title="Illustrator"><i>Ai</i><span>Illustrator</span></li>
-    <li style="--b:#00005b;--c:#9999ff" title="Premiere Pro"><i>Pr</i><span>Premiere Pro</span></li>
-    <li style="--b:#1d0a3a;--c:#cf96fd" title="After Effects"><i>Ae</i><span>After Effects</span></li>
-    <li style="--b:#232733;--c:#ffb340" title="DaVinci Resolve"><i>Dv</i><span>DaVinci Resolve</span></li>
-    <li style="--b:#000;--c:#fff" title="CapCut"><i>Cc</i><span>CapCut</span></li>
-    <li style="--b:#0866ff;--c:#fff" title="Meta Business"><i>∞</i><span>Meta Business</span></li>
-    <li style="--b:#1e1e1e;--c:#ff7262" title="Figma"><i>Fg</i><span>Figma</span></li>
-    <li style="--b:linear-gradient(135deg,#00c4cc,#7d2ae8);--c:#fff" title="Canva"><i>Ca</i><span>Canva</span></li>
-    <li style="--b:#21759b;--c:#fff" title="WordPress"><i>W</i><span>WordPress</span></li>
-    <li style="--b:#101014;--c:#25f4ee" title="TikTok Ads"><i>Tk</i><span>TikTok Ads</span></li>
-    <li style="--b:#e8f0fe;--c:#1a73e8" title="Google Ads"><i>Ga</i><span>Google Ads</span></li>
+    <li style="--b:#001e36;--c:#31a8ff" title="Photoshop" data-pct="76" data-info="Retoque, composición y piezas gráficas para redes y campañas."><i>Ps</i><span>Photoshop</span></li>
+    <li style="--b:#330000;--c:#ff9a00" title="Illustrator" data-pct="76" data-info="Logotipos, vectores y material de marca."><i>Ai</i><span>Illustrator</span></li>
+    <li style="--b:#00005b;--c:#9999ff" title="Premiere Pro" data-pct="76" data-info="Montaje de reels, spots y videos de campaña."><i>Pr</i><span>Premiere Pro</span></li>
+    <li style="--b:#1d0a3a;--c:#cf96fd" title="After Effects" data-pct="76" data-info="Animación de títulos y gráficos en movimiento."><i>Ae</i><span>After Effects</span></li>
+    <li style="--b:#232733;--c:#ffb340" title="DaVinci Resolve" data-pct="70" data-info="Corrección de color y acabado del video."><i>Dv</i><span>DaVinci Resolve</span></li>
+    <li style="--b:#000;--c:#fff" title="CapCut" data-pct="90" data-info="Edición rápida de contenido vertical para redes."><i>Cc</i><span>CapCut</span></li>
+    <li style="--b:#0866ff;--c:#fff" title="Meta Business" data-pct="95" data-info="Campañas de Facebook e Instagram, públicos y medición."><i>∞</i><span>Meta Business</span></li>
+    <li style="--b:#1e1e1e;--c:#ff7262" title="Figma" data-pct="70" data-info="Diseño de interfaces y prototipos de sitios web."><i>Fg</i><span>Figma</span></li>
+    <li style="--b:linear-gradient(135deg,#00c4cc,#7d2ae8);--c:#fff" title="Canva" data-pct="98" data-info="Piezas de diseño, presentaciones y plantillas de marca."><i>Ca</i><span>Canva</span></li>
+    <li style="--b:#21759b;--c:#fff" title="WordPress" data-pct="84" data-info="Sitios web, tiendas y páginas de aterrizaje."><i>W</i><span>WordPress</span></li>
+    <li style="--b:#101014;--c:#25f4ee" title="TikTok Ads" data-pct="95" data-info="Campañas pagadas y contenido nativo en TikTok."><i>Tk</i><span>TikTok Ads</span></li>
+    <li style="--b:#e8f0fe;--c:#1a73e8" title="Google Ads" data-pct="90" data-info="Búsqueda y posicionamiento SEM."><i>Ga</i><span>Google Ads</span></li>
   </ul>
+
+  <div class="ficha-prog" id="ficha-prog" role="dialog" aria-live="polite" hidden><button type="button" aria-label="Cerrar">×</button><h2></h2><p></p><div class="ficha-prog__barra"><i></i></div><b></b></div>
 
   <div class="dato dato--1"><b>Administración</b><span>de Empresas · UNCP, 2024</span></div>
   <div class="dato dato--2"><b>Community Management</b><span>y Analítica de datos · Zegel, 2024</span></div>
@@ -193,7 +203,7 @@ nav a:hover, nav a:focus-visible { background: var(--acento); color: #fff; trans
   const fondo = document.querySelector(".orbita ellipse");
   const frente = document.querySelector(".orbita--frente path");
   const GIRO = -.14;                      // inclinación de la órbita (radianes)
-  let o, fase = 0, antes = 0, pausa = false;
+  let o, fase = 0, antes = 0, pausa = false, abierta = false;
   function medir() {
     const w = raiz.clientWidth, h = raiz.clientHeight, movil = w <= 760;
     o = movil
@@ -220,15 +230,30 @@ nav a:hover, nav a:focus-visible { background: var(--acento); color: #fff; trans
   }
   medir(); colocar();
   addEventListener("resize", () => { medir(); colocar(); });
+  const ficha = document.getElementById("ficha-prog");
+  const cerrarFicha = () => { ficha.hidden = true; abierta = false; };
   skills.forEach((li) => {
     li.addEventListener("pointerenter", () => (pausa = true));
     li.addEventListener("pointerleave", () => (pausa = false));
+    li.style.cursor = "pointer";
+    li.addEventListener("click", (e) => {
+      e.stopPropagation();
+      ficha.querySelector("h2").textContent = li.title;
+      ficha.querySelector("p").textContent = li.dataset.info;
+      ficha.querySelector("b").textContent = li.dataset.pct + " %";
+      const barra = ficha.querySelector(".ficha-prog__barra i");
+      barra.style.width = "0"; ficha.hidden = false; abierta = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => (barra.style.width = li.dataset.pct + "%")));
+    });
   });
+  ficha.querySelector("button").addEventListener("click", cerrarFicha);
+  addEventListener("keydown", (e) => e.key === "Escape" && cerrarFicha());
+  document.addEventListener("click", (e) => { if (!e.target.closest("#ficha-prog")) cerrarFicha(); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     requestAnimationFrame(function paso(t) {
       const dt = Math.min(50, t - (antes || t));
       antes = t;
-      if (!pausa) { fase += dt * .00022; colocar(); }   // una vuelta cada ~29 s
+      if (!pausa && !abierta) { fase += dt * .00009; colocar(); }   // una vuelta cada ~70 s
       requestAnimationFrame(paso);
     });
   }
@@ -322,7 +347,7 @@ nav a:hover, nav a:focus-visible { background: var(--acento); color: #fff; trans
 
     function sitio(k) {                                       // k = 0 en reposo, 1 cubriendo la pantalla
       const W = innerWidth, H = escena.clientHeight, movil = W <= 760;
-      const e0 = Math.min(H * (movil ? .47 : .64), 660) / 1089, pies = H * (movil ? .66 : .81);   // tope: más grande se nota ampliado
+      const e0 = Math.min(H * (movil ? .49 : .68), 720) / 1089, pies = H * (movil ? .67 : .83);   // tope: más grande se nota ampliado
       const a = { e: e0, x: W / 2 - 1284 * e0, y: pies - 1357 * e0 };
       const e1 = Math.max(W / 2560, H / 1440);
       const b = { e: e1, x: (W - 2560 * e1) / 2, y: (H - 1440 * e1) / 2 };
