@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vinc × Kaizen — Portafolio</title>
+<meta name="description" content="Portafolio de Vincent Vergara × Kaizen: marketing digital, marketing político, fotografía y video desde Huancayo, Perú.">
+<link rel="icon" href="assets/marca/firma-crema.png">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --acento: #2447ff; --fondo: #e8e9ec; --tinta: #17181c; --vidrio: rgba(255,255,255,.55); --borde: rgba(255,255,255,.9); --red: rgba(36,71,255,.22); --curva: cubic-bezier(.2,.8,.2,1); --velo: rgba(232,233,236,.75); --ciclo: 9s; }
+body.noche { --fondo: #05071a; --tinta: #f2f4ff; --vidrio: rgba(255,255,255,.08); --borde: rgba(255,255,255,.18); --red: rgba(90,130,255,.5); --velo: rgba(5,7,26,.75); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: "Space Grotesk", system-ui, sans-serif; background: var(--fondo); color: var(--tinta); transition: background .5s, color .5s; }
+.escena { position: relative; width: 100%; height: 100svh; overflow: hidden; }
+.ciudad { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.velo { position: absolute; inset: 0; background: var(--velo); transition: background .5s; }
+.halo { position: absolute; left: 50%; top: 44%; width: 110vmin; height: 110vmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(36,71,255,.34), transparent 62%); }
+.piso { position: absolute; left: -50%; right: -50%; bottom: -4%; height: 42%; transform: perspective(420px) rotateX(62deg); transform-origin: 50% 100%;
+  background-image: linear-gradient(var(--red) 1px, transparent 1px), linear-gradient(90deg, var(--red) 1px, transparent 1px);
+  background-size: 64px 64px; mask-image: linear-gradient(transparent, #000 60%); animation: correr 2.6s linear infinite; }
+@keyframes correr { to { background-position: 0 64px, 0 0; } }
+.letras { position: absolute; left: 50%; top: 44%; width: min(84vw, 146vh); aspect-ratio: 988 / 501; translate: calc(-50% + var(--x, 0px) * -.6) calc(-50% + var(--y, 0px) * -.6);
+  filter: drop-shadow(0 0 38px rgba(36,71,255,.55)); }
+.letras i { position: absolute; inset: 0; background: linear-gradient(110deg, #1530d8, #2447ff 35%, #7fa0ff 50%, #2447ff 65%, #1530d8); background-size: 250% 100%;
+  mask: url(assets/marca/firma-crema.png) center / contain no-repeat; animation: trazo 1.3s var(--curva) both, brillo 5s linear 1.3s infinite; }
+@keyframes trazo { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.anillo { position: absolute; left: 50%; top: 74%; width: min(70vw, 88vh); aspect-ratio: 1; translate: -50% -50%; transform: rotateX(78deg); }
+.anillo i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--acento); border-bottom-color: rgba(36,71,255,.35); animation: girar 7s linear infinite; }
+.anillo i + i { inset: 11%; border-top-color: #7fa0ff; border-style: dashed; animation: girar 11s linear infinite reverse; }
+@keyframes girar { to { rotate: 1turn; } }
+.figura { position: absolute; left: 50%; bottom: 17%; height: 68%; translate: calc(-50% + var(--x, 0px)) var(--y, 0px); animation: subir 1s var(--curva) .55s both; z-index: 2; }
+.muneco { display: block; height: 100%; aspect-ratio: 647 / 1078; overflow: visible; animation: flotar 4.5s ease-in-out infinite; filter: drop-shadow(0 22px 26px rgba(8,12,40,.38)); }
+body.noche .muneco { filter: drop-shadow(0 0 1px #8fb0ff) drop-shadow(0 0 22px rgba(60,100,255,.6)); }
+@keyframes subir { from { opacity: 0; transform: translateY(70px) scale(.92); } }
+@keyframes flotar { 50% { translate: 0 -12px; } }
+.dato { position: absolute; z-index: 3; padding: 12px 18px; border-radius: 18px; background: var(--vidrio); border: 1px solid var(--borde); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 18px 40px -20px rgba(20,30,90,.5); animation: entrar .8s var(--curva) both, flotar 6s ease-in-out infinite; }
+.dato { max-width: 250px; }
+.dato b { display: block; font-size: clamp(1.05rem, 1.6vw, 1.45rem); font-weight: 500; color: var(--acento); line-height: 1.15; }
+body.noche .dato b { color: #8fb0ff; }
+.dato span { font-size: .8rem; opacity: .75; }
+.dato--1 { left: 6%; top: 17%; animation-delay: 1.1s, 0s; }
+.dato--2 { right: 6%; top: 21%; animation-delay: 1.25s, -2s; }
+.orbita { position: absolute; inset: 0; pointer-events: none; overflow: visible; width: 100%; height: 100%; z-index: 1; animation: aparece 1s ease 1.2s both; }
+.orbita ellipse, .orbita path { fill: none; stroke: var(--acento); stroke-width: 1.5; opacity: .55; }
+.orbita--frente { z-index: 3; }
+.orbita--frente path { opacity: .85; stroke: #7fa0ff; filter: drop-shadow(0 0 6px rgba(80,120,255,.9)); }
+.skills { list-style: none; display: contents; }
+.skills li { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; white-space: nowrap; font-size: .82rem; font-weight: 500;
+  background: rgba(255,255,255,.82); border: 1px solid var(--borde); box-shadow: 0 12px 26px -14px rgba(20,30,90,.7); transition: box-shadow .25s; cursor: default; }
+body.noche .skills li { background: rgba(20,26,66,.88); }
+.skills li:hover { box-shadow: 0 0 0 2px var(--acento), 0 14px 30px -10px rgba(36,71,255,.9); }
+.skills i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-style: normal; font-weight: 700; font-size: .86rem; background: var(--b); color: var(--c); }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes entrar { from { opacity: 0; transform: translateY(24px); } }
+header { position: absolute; inset: 20px 24px auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 4; }
+header p { font-weight: 500; }
+header p span { opacity: .6; font-weight: 400; }
+.pildora { white-space: nowrap; font: 500 .85rem "Space Grotesk", sans-serif; color: inherit; text-decoration: none; padding: 9px 18px; border-radius: 999px; background: var(--vidrio); border: 1px solid var(--borde); cursor: pointer; backdrop-filter: blur(14px); transition: translate .25s var(--curva), background .25s; }
+.pildora:hover { translate: 0 -2px; }
+.cabeza-botones { display: flex; gap: 8px; }
+nav { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 4; display: flex; gap: 8px; padding: 8px; border-radius: 28px; background: var(--vidrio); border: 1px solid var(--borde); backdrop-filter: blur(22px) saturate(1.7); box-shadow: 0 24px 50px -22px rgba(20,30,90,.55); animation: entrar .8s var(--curva) 1s both; }
+nav a { position: relative; overflow: hidden; white-space: nowrap; text-decoration: none; color: inherit; font-weight: 500; padding: 14px 22px; border-radius: 20px; transition: background .25s, color .25s, translate .25s var(--curva), box-shadow .25s; }
+nav a small { display: block; font-weight: 400; font-size: .72rem; opacity: .6; }
+nav a:hover, nav a:focus-visible { background: var(--acento); color: #fff; translate: 0 -6px; box-shadow: 0 16px 30px -12px rgba(36,71,255,.9); }
+@media (max-width: 760px) {
+  .letras { top: 31%; width: 112vw; }
+  .figura { height: 49%; bottom: 33%; }
+  .anillo { top: 65%; width: 100vw; }
+  .dato { top: auto; bottom: 196px; padding: 9px 13px; } .dato--1 { left: 12px; } .dato--2 { right: 12px; } .dato { max-width: calc(50% - 18px); } .dato b { font-size: .95rem; } .dato span { font-size: .7rem; display: block; }
+  header p span { display: none; }
+  .skills li { padding: 3px; gap: 0; } .skills span { display: none; } .skills i { width: 30px; height: 30px; font-size: .8rem; }
+  nav { width: calc(100% - 24px); display: grid; grid-template-columns: 1fr 1fr; }
+  nav a { padding: 12px 14px; white-space: normal; }
+}
+/* ---------- el personaje en video: el bucle y, al elegir, la foto ---------- */
+.actor { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.quieto { position: absolute; z-index: 2; pointer-events: none; }
+.sombra { position: absolute; z-index: 1; height: 28px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(8,12,40,.45), transparent); }
+.dispara .actor { z-index: 6; }
+.skills, .orbita, .dato, .sombra { transition: opacity .25s; }
+.dispara nav, .dispara header { opacity: 0; transition: opacity .3s; pointer-events: none; }
+.dispara .skills li { opacity: 0 !important; }
+.dispara .orbita, .dispara .dato, .dispara .sombra { opacity: 0; animation: none; }
+
+/* ---------- transiciones: una distinta por botón ---------- */
+.paso { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 28px; text-align: center; overflow: hidden; cursor: pointer; user-select: none; }
+.paso[hidden] { display: none; }
+.paso__frase { position: relative; max-width: 15ch; font-size: clamp(2.3rem, 7vw, 6.2rem); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.paso__pie { position: absolute; bottom: 28px; left: 0; right: 0; font-size: .85rem; opacity: .55; }
+.paso__barra { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: currentColor; opacity: .5; transform-origin: 0 50%; }
+.paso__barra.corre { animation: llenar var(--espera) linear both; }
+@keyframes llenar { from { transform: scaleX(0); } }
+.paso__saltar { position: absolute; top: 20px; right: 24px; color: inherit; background: transparent; border-color: currentColor; }
+
+/* todas nacen del destello: blanco que se abre desde la cámara */
+.paso { background: #fff; color: #10131f; animation: abrir .12s linear both; }
+/* la foto instantánea: cae, se revela y crece hasta ser la sección elegida */
+.paso.revela { background: #e4e7ee; transition: background .4s; }
+.paso.revela::before, .paso.revela > :not(.instantanea):not(.paso__saltar) { visibility: hidden; }
+.paso__saltar { z-index: 2; }
+.instantanea { position: absolute; margin: 0; background: #fff; box-shadow: 0 40px 90px rgba(10,16,48,.35), 0 8px 24px rgba(10,16,48,.2); will-change: transform; }
+.instantanea img { display: block; object-fit: cover; object-position: left top; background: #fff; }
+.instantanea figcaption { height: var(--pie); display: grid; place-items: center; font: 400 min(calc(var(--pie) * .52), 9vw)/1 "Caveat Brush", cursive; white-space: nowrap; color: #10131f; }
+@keyframes abrir { from { opacity: 0; } }
+
+/* político: las palabras golpean una a una */
+.paso--politico .p { display: inline-block; animation: golpe .45s var(--curva) both; animation-delay: calc(.2s + var(--i) * .13s); }
+@keyframes golpe { from { opacity: 0; transform: scale(2.1); filter: blur(6px); } }
+.paso--politico .p:last-child { color: var(--acento); }
+
+/* digital: el texto se escribe solo, con renglones de cuaderno */
+.paso--digital { background: #fff linear-gradient(rgba(36,71,255,.09) 1px, transparent 1px) 0 0 / 100% 44px; color: var(--acento); }
+.paso--digital .l { opacity: 0; animation: teclear 0s linear forwards; animation-delay: calc(.3s + var(--i) * .038s); }
+@keyframes teclear { to { opacity: 1; } }
+
+/* fotografía: marco de visor y la frase entra en foco */
+.paso--fotografia .paso__frase { animation: enfocar 1s var(--curva) .15s both; }
+@keyframes enfocar { from { opacity: 0; filter: blur(22px); transform: scale(1.12); } }
+.paso--fotografia .visorfoto { position: absolute; inset: 11% 7%; pointer-events: none; --c: rgba(16,19,31,.55);
+  background: linear-gradient(var(--c) 0 0) 0 0 / 40px 2px, linear-gradient(var(--c) 0 0) 0 0 / 2px 40px, linear-gradient(var(--c) 0 0) 100% 0 / 40px 2px, linear-gradient(var(--c) 0 0) 100% 0 / 2px 40px,
+              linear-gradient(var(--c) 0 0) 0 100% / 40px 2px, linear-gradient(var(--c) 0 0) 0 100% / 2px 40px, linear-gradient(var(--c) 0 0) 100% 100% / 40px 2px, linear-gradient(var(--c) 0 0) 100% 100% / 2px 40px;
+  background-repeat: no-repeat; }
+
+/* sobre mí: tu firma de fondo y letra escrita a mano */
+.paso--experiencia { color: var(--acento); }
+.paso--experiencia::before { content: ""; position: absolute; inset: 12%; background: var(--acento); opacity: .1; mask: url(assets/marca/firma-crema.png) center / contain no-repeat; }
+.paso--experiencia .paso__frase { font-family: "Caveat Brush", cursive; font-weight: 400; letter-spacing: 0; animation: escribir 1.1s linear .2s both; }
+@keyframes escribir { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } .paso--digital .l { opacity: 1; } }
+</style>
+</head>
+<body>
+<main class="escena">
+  <video class="ciudad" muted loop playsinline preload="none" poster="assets/intro/ciudad.jpg" aria-hidden="true"></video>
+  <div class="velo"></div>
+  <div class="halo"></div>
+  <div class="piso"></div>
+  <div class="letras" role="img" aria-label="Vinc"><i></i></div>
+  <div class="anillo"><i></i><i></i></div>
+  <svg class="orbita" aria-hidden="true"><ellipse></ellipse></svg>
+  <i class="sombra" aria-hidden="true"></i>
+  <img class="quieto" src="assets/intro/personaje-quieto.webp" alt="Personaje de Vincent">
+  <canvas class="actor" aria-hidden="true"></canvas>
+  <svg class="orbita orbita--frente" aria-hidden="true"><path></path></svg>
+  <ul class="skills" aria-label="Programas que domino">
+    <li style="--b:#001e36;--c:#31a8ff" title="Photoshop"><i>Ps</i><span>Photoshop</span></li>
+    <li style="--b:#330000;--c:#ff9a00" title="Illustrator"><i>Ai</i><span>Illustrator</span></li>
+    <li style="--b:#00005b;--c:#9999ff" title="Premiere Pro"><i>Pr</i><span>Premiere Pro</span></li>
+    <li style="--b:#1d0a3a;--c:#cf96fd" title="After Effects"><i>Ae</i><span>After Effects</span></li>
+    <li style="--b:#232733;--c:#ffb340" title="DaVinci Resolve"><i>Dv</i><span>DaVinci Resolve</span></li>
+    <li style="--b:#000;--c:#fff" title="CapCut"><i>Cc</i><span>CapCut</span></li>
+    <li style="--b:#0866ff;--c:#fff" title="Meta Business"><i>∞</i><span>Meta Business</span></li>
+    <li style="--b:#1e1e1e;--c:#ff7262" title="Figma"><i>Fg</i><span>Figma</span></li>
+    <li style="--b:linear-gradient(135deg,#00c4cc,#7d2ae8);--c:#fff" title="Canva"><i>Ca</i><span>Canva</span></li>
+    <li style="--b:#21759b;--c:#fff" title="WordPress"><i>W</i><span>WordPress</span></li>
+    <li style="--b:#101014;--c:#25f4ee" title="TikTok Ads"><i>Tk</i><span>TikTok Ads</span></li>
+    <li style="--b:#e8f0fe;--c:#1a73e8" title="Google Ads"><i>Ga</i><span>Google Ads</span></li>
+  </ul>
+
+  <div class="dato dato--1"><b>Administración</b><span>de Empresas · UNCP, 2024</span></div>
+  <div class="dato dato--2"><b>Community Management</b><span>y Analítica de datos · Zegel, 2024</span></div>
+
+  <header>
+    <p>Vincent Vergara <span>· marketing, foto y video · Huancayo</span></p>
+    <div class="cabeza-botones">
+      <button class="pildora" id="modo">Ver en oscuro</button>
+      <a class="pildora" href="index.html#digital">Saltar</a>
+    </div>
+  </header>
+
+  <nav aria-label="Portafolios">
+    <a href="index.html#digital">Marketing digital<small>marcas e instituciones</small></a>
+    <a href="index.html#politico">Marketing político<small>campañas 2026</small></a>
+    <a href="index.html#fotografia">Fotografía<small>fiestas y conciertos</small></a>
+    <a href="index.html#experiencia">Sobre mí<small>experiencia y CV</small></a>
+  </nav>
+</main>
+<div class="paso" id="paso" role="dialog" aria-modal="true" aria-label="Antes de entrar" hidden></div>
+<script>
+  const raiz = document.querySelector(".escena");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("pointermove", (e) => {
+      raiz.style.setProperty("--x", `${(e.clientX / innerWidth - .5) * 26}px`);
+      raiz.style.setProperty("--y", `${(e.clientY / innerHeight - .5) * 14}px`);
+    });
+  }
+  /* órbita: las habilidades pasan por delante y por detrás del personaje */
+  const skills = [...document.querySelectorAll(".skills li")];
+  const fondo = document.querySelector(".orbita ellipse");
+  const frente = document.querySelector(".orbita--frente path");
+  const GIRO = -.14;                      // inclinación de la órbita (radianes)
+  let o, fase = 0, antes = 0, pausa = false;
+  function medir() {
+    const w = raiz.clientWidth, h = raiz.clientHeight, movil = w <= 760;
+    o = movil
+      ? { cx: w / 2, cy: h * .45, rx: w * .41, ry: h * .13 }
+      : { cx: w / 2, cy: h * .52, rx: Math.min(w * .34, h * .62), ry: h * .17 };
+    const g = GIRO * 180 / Math.PI;
+    fondo.setAttribute("cx", o.cx); fondo.setAttribute("cy", o.cy);
+    fondo.setAttribute("rx", o.rx); fondo.setAttribute("ry", o.ry);
+    fondo.setAttribute("transform", `rotate(${g} ${o.cx} ${o.cy})`);
+    const dx = o.rx * Math.cos(GIRO), dy = o.rx * Math.sin(GIRO);
+    frente.setAttribute("d", `M ${o.cx + dx} ${o.cy + dy} A ${o.rx} ${o.ry} ${g} 0 1 ${o.cx - dx} ${o.cy - dy}`);
+  }
+  function colocar() {
+    skills.forEach((li, i) => {
+      const a = fase + i / skills.length * Math.PI * 2;
+      const x = o.rx * Math.cos(a), y = o.ry * Math.sin(a), cerca = (Math.sin(a) + 1) / 2;
+      const px = o.cx + x * Math.cos(GIRO) - y * Math.sin(GIRO);
+      const py = o.cy + x * Math.sin(GIRO) + y * Math.cos(GIRO);
+      li.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%) scale(${.74 + cerca * .32})`;
+      li.style.zIndex = Math.sin(a) > 0 ? 3 : 1;
+      li.style.opacity = .55 + cerca * .45;
+      li.style.pointerEvents = "auto";
+    });
+  }
+  medir(); colocar();
+  addEventListener("resize", () => { medir(); colocar(); });
+  skills.forEach((li) => {
+    li.addEventListener("pointerenter", () => (pausa = true));
+    li.addEventListener("pointerleave", () => (pausa = false));
+  });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    requestAnimationFrame(function paso(t) {
+      const dt = Math.min(50, t - (antes || t));
+      antes = t;
+      if (!pausa) { fase += dt * .00022; colocar(); }   // una vuelta cada ~29 s
+      requestAnimationFrame(paso);
+    });
+  }
+
+  /* FRASES (borrador, pendientes de que Vincent las apruebe) */
+  const FRASES = {
+    digital: ["Hablemos de crecer.", "Un like no paga las cuentas. Un cliente sí."],
+    politico: ["Buena elección.", "Muchos gritan. A pocos se los recuerda."],
+    fotografia: ["Mira bien.", "La fiesta dura una noche.<br>La foto, toda la vida."],
+    experiencia: ["Mucho gusto, soy Vinc.", "Marketing, cámara y calle, desde Huancayo."],
+  };
+  const ESPERA = 3600;          // si no toca nada, avanza solo
+  const paso = document.getElementById("paso");
+  let destino = "", clave = "", n = 0, reloj = 0, listo = 0, origen = null;
+
+  function palabras(frase) {
+    if (clave === "politico") return frase.split(" ").map((p, i) => `<span class="p" style="--i:${i}">${p}</span>`).join(" ");
+    if (clave === "digital") {
+      let i = 0;
+      return frase.split(" ").map((p) => `<span style="white-space:nowrap">${[...p].map((l) => `<span class="l" style="--i:${i++}">${l}</span>`).join("")}</span>`).join(" ");
+    }
+    return frase;
+  }
+  function pintar() {
+    clearTimeout(reloj);
+    paso.innerHTML = `${clave === "fotografia" ? '<i class="visorfoto"></i>' : ""}
+      <p class="paso__frase" aria-live="assertive">${palabras(FRASES[clave][n])}</p>
+      <p class="paso__pie">${n ? "toca para entrar" : "toca para continuar"}</p>
+      <button class="pildora paso__saltar">Saltar</button>
+      <i class="paso__barra corre" style="--espera:${ESPERA}ms"></i>`;
+    listo = performance.now() + 350;
+    reloj = setTimeout(avanzar, ESPERA);
+  }
+  let entrando = false;
+  const NOMBRES = { digital: "Marketing digital", politico: "Marketing político", fotografia: "Fotografía", experiencia: "Sobre mí" };
+  const captura = () => `assets/intro/entrada-${clave}${innerWidth <= 760 ? "-m" : innerWidth > 1900 ? "-g" : ""}.webp`;
+
+  function entrar() {
+    clearTimeout(reloj);
+    if (entrando) return;
+    entrando = true;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return void (location.href = destino);
+    revelar();
+  }
+  async function revelar() {
+    const img = new Image();
+    img.src = captura();
+    img.alt = "";
+    try { await img.decode(); } catch { return void (location.href = destino); }
+    if (!entrando) return;
+    const W = innerWidth, H = innerHeight, borde = Math.round(Math.min(W, H) * .04), pie = Math.round(H * .14);
+    const marco = document.createElement("figure"), nombre = document.createElement("figcaption");
+    marco.className = "instantanea";
+    marco.style.cssText = `left:${-borde}px; top:${-borde}px; padding:${borde}px ${borde}px 0; --pie:${pie}px; transform-origin:${borde + W / 2}px ${borde + H / 2}px`;
+    img.style.cssText = `width:${W}px; height:${H}px`;
+    nombre.textContent = NOMBRES[clave];
+    marco.append(img, nombre);
+    paso.classList.add("revela");
+    paso.append(marco);
+
+    const s = W <= 760 ? .66 : .56, reposo = `translateY(${-pie * s / 2}px) rotate(-3.5deg) scale(${s})`;
+    marco.animate([{ transform: `translateY(${-H}px) rotate(-15deg) scale(${s})` }, { transform: reposo }],
+      { duration: 600, easing: "cubic-bezier(.2,.9,.25,1.06)", fill: "both" });
+    img.animate([{ filter: "brightness(2.6) saturate(0) contrast(.45) blur(7px)" }, { filter: "brightness(1.35) saturate(.5) contrast(.85) blur(1px)", offset: .55 }, { filter: "none" }],
+      { duration: 1300, delay: 300, easing: "ease-out", fill: "both" });
+    marco.animate([{ transform: reposo }, { transform: "translateY(0px) rotate(0deg) scale(1)" }],
+      { duration: 750, delay: 1900, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" })
+      .finished.then(() => { if (entrando && marco.isConnected) location.href = destino; });
+  }
+  function avanzar() {
+    if (n < FRASES[clave].length - 1) { n++; pintar(); } else entrar();
+  }
+  function cerrar() {
+    clearTimeout(reloj);
+    entrando = false;
+    actor.volver();
+    escena.classList.remove("dispara");
+    paso.hidden = true;
+    origen?.focus();
+  }
+  const escena = document.querySelector(".escena");
+
+  /* ---------- el actor: une color y transparencia en un lienzo ---------- */
+  const actor = (() => {
+    const lienzo = document.querySelector(".actor"), quieto = document.querySelector(".quieto"), sombra = document.querySelector(".sombra");
+    const CAJA = { x: 840, y: 220, w: 880, h: 1176 };        // zona del bucle dentro del cuadro 2560x1440
+    const gl = lienzo.getContext("webgl", { premultipliedAlpha: true });
+    const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const video = (src, loop) => Object.assign(document.createElement("video"), { src, loop, muted: true, playsInline: true, preload: "auto" });
+    let bucle, foto, accion = null, prog, inicio = 0, alAcabar = null, pintado = false;
+
+    function sitio(k) {                                       // k = 0 en reposo, 1 cubriendo la pantalla
+      const W = innerWidth, H = escena.clientHeight, movil = W <= 760;
+      const e0 = Math.min(H * (movil ? .47 : .64), 660) / 1089, pies = H * (movil ? .66 : .81);   // tope: más grande se nota ampliado
+      const a = { e: e0, x: W / 2 - 1284 * e0, y: pies - 1357 * e0 };
+      const e1 = Math.max(W / 2560, H / 1440);
+      const b = { e: e1, x: (W - 2560 * e1) / 2, y: (H - 1440 * e1) / 2 };
+      return { e: a.e + (b.e - a.e) * k, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, pies, alto: e0 * 1089 };
+    }
+    function colocarQuieto() {
+      const s = sitio(0);
+      Object.assign(quieto.style, { left: `${s.x + CAJA.x * s.e}px`, top: `${s.y + CAJA.y * s.e}px`, width: `${CAJA.w * s.e}px` });
+      Object.assign(sombra.style, { left: `${innerWidth / 2}px`, top: `${s.pies}px`, width: `${s.alto * .6}px` });
+    }
+    function medir() {
+      const d = Math.min(2, devicePixelRatio || 1);
+      lienzo.width = innerWidth * d; lienzo.height = escena.clientHeight * d;
+      gl?.viewport(0, 0, lienzo.width, lienzo.height);
+      colocarQuieto();
+    }
+    function preparar() {
+      const sombrea = (tipo, fuente) => { const s = gl.createShader(tipo); gl.shaderSource(s, fuente); gl.compileShader(s); return s; };
+      prog = gl.createProgram();
+      gl.attachShader(prog, sombrea(gl.VERTEX_SHADER, "attribute vec2 p; uniform vec4 r; varying vec2 uv; void main(){ uv=p; vec2 q=r.xy+p*r.zw; gl_Position=vec4(q.x*2.-1., 1.-q.y*2., 0., 1.); }"));
+      gl.attachShader(prog, sombrea(gl.FRAGMENT_SHADER, "precision mediump float; uniform sampler2D t; uniform float o; varying vec2 uv; void main(){ float x=clamp(uv.x,.001,.999)*.5; float a=texture2D(t,vec2(x+.5,clamp(uv.y,.001,.999))).r; a=smoothstep(.03,.97,a); gl_FragColor=vec4(texture2D(t,vec2(x,clamp(uv.y,.001,.999))).rgb*a, a)*o; }"));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      for (const v of [bucle, foto]) {
+        v.textura = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, v.textura);
+        for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+      }
+    }
+    function dibujar(v, x, y, w, h, opacidad) {
+      if (v.readyState < 2) return false;
+      gl.bindTexture(gl.TEXTURE_2D, v.textura);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      gl.uniform4f(gl.getUniformLocation(prog, "r"), x / innerWidth, y / escena.clientHeight, w / innerWidth, h / escena.clientHeight);
+      gl.uniform1f(gl.getUniformLocation(prog, "o"), opacidad);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      return true;
+    }
+    function cuadro(ahora) {
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      const dt = accion ? ahora - inicio : 0, t = accion ? Math.min(1, dt / 1500) : 0;
+      const k = t * t * (3 - 2 * t) * .16;                                    // al tomar la foto se acerca un poco
+      const s = sitio(k), mezcla = accion ? Math.min(1, dt / 180) : 0;
+      const enCaja = (v, o) => dibujar(v, s.x + CAJA.x * s.e, s.y + CAJA.y * s.e, CAJA.w * s.e, CAJA.h * s.e, o);
+      if (mezcla < 1 && enCaja(bucle, 1 - mezcla) && !pintado) {
+        pintado = true;
+        quieto.style.visibility = "hidden";
+      }
+      if (accion) {
+        enCaja(foto, mezcla);
+        if (alAcabar && (accion.ended || dt > 3400)) { const f = alAcabar; alAcabar = null; f(); }
+      }
+      requestAnimationFrame(cuadro);
+    }
+
+    medir();
+    addEventListener("resize", medir);
+    if (gl && !sinMovimiento && !navigator.connection?.saveData) {
+      bucle = video("assets/intro/personaje-bucle.mp4", true);
+      foto = video("assets/intro/personaje-foto.mp4", false);
+      preparar();
+      bucle.play().catch(() => {});
+      requestAnimationFrame(cuadro);
+    }
+    function hacer(v, fin) {
+      if (!v || v.readyState < 2) return fin();
+      accion = v; alAcabar = fin; inicio = performance.now();
+      v.currentTime = 0;
+      v.play().catch(fin);
+    }
+    return {
+      fotografiar: (fin) => hacer(foto, fin),
+      volver() {
+        accion = null; alAcabar = null;
+        foto?.pause();
+        bucle?.play().catch(() => {});
+      },
+    };
+  })();
+
+  function abrirPaso() {
+    paso.className = `paso paso--${clave}`;
+    paso.hidden = false;
+    paso.tabIndex = -1;
+    pintar();
+    paso.focus();
+  }
+  document.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (escena.classList.contains("dispara")) return;
+    origen = a; destino = a.href; clave = a.hash.slice(1); n = 0;
+    new Image().src = captura();                       // la foto ya estará lista al terminar las frases
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return abrirPaso();
+    escena.classList.add("dispara");
+    actor.fotografiar(abrirPaso);
+  }));
+  paso.addEventListener("click", (e) => {
+    if (e.target.closest(".paso__saltar")) return void (location.href = destino);
+    if (!entrando && performance.now() > listo) avanzar();
+  });
+  addEventListener("keydown", (e) => {
+    if (paso.hidden && !escena.classList.contains("dispara")) return;
+    if (e.key === "Escape") return cerrar();
+    if (paso.hidden) return;
+    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { e.preventDefault(); avanzar(); }
+  });
+  addEventListener("pageshow", (e) => { if (e.persisted) cerrar(); });   // al volver atrás
+
+  /* el video de fondo solo se descarga si conviene */
+  const ciudad = document.querySelector(".ciudad");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+    ciudad.src = "assets/intro/ciudad.mp4";
+    ciudad.play().catch(() => {});
+  }
+
+  const modo = document.getElementById("modo");
+  modo.addEventListener("click", () => {
+    const noche = document.body.classList.toggle("noche");
+    modo.textContent = noche ? "Ver en claro" : "Ver en oscuro";
+  });
+</script>
+</body>
+</html>

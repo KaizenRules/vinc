@@ -1,12 +1,12 @@
 /* Vinc × Kaizen — intro, menú, vistas y visor (v9). Sin librerías. */
-import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.1";
+import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
 import { SERIES } from "./fotos.js?v=13.3";
 import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.4";
-import { PROYECTOS, CINTA, EQUIPO, CORREO, REDES } from "./obras.js?v=14.0";
+import { PROYECTOS, CINTA, EQUIPO, CORREO, REDES } from "./obras.js?v=15.1";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
-import { CASOS, PLAN, RECIBE } from "./politica.js?v=14.0";
-import { MATERIAL } from "./politica-img.js?v=12.1";
+import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
+import { MATERIAL } from "./politica-img.js?v=15.3";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -94,7 +94,7 @@ function cine(items, titulo) {
       <div class="cine__escena">${escena(items[0], titulo)}</div>
       ${items.length > 1 ? `<div class="cine__lista">${items.map((x, i) => `
         <button data-clip="${i}" aria-current="${i === 0}">
-          ${x.mini ? `<img src="${x.mini}" alt="" loading="lazy">` : `<i>▶</i>`}<span>${x.titulo}</span>
+          ${x.mini ? `<img src="${x.mini}" alt="" loading="lazy">` : `<i>▶</i>`}<span>${x.titulo}${x.vistas ? `<small>${x.vistas} vistas</small>` : ""}</span>
         </button>`).join("")}</div>` : ""}
     </div>`;
 }
@@ -151,6 +151,18 @@ function laminas(nombres, base, titulo, clase = "") {
     <button data-g="${g}" data-i="${i}" aria-label="Ampliar ${titulo}, imagen ${i + 1}"><img src="${base}${n}-m.webp" alt="" loading="lazy"></button>`).join("")}</div>`;
 }
 
+/* álbum largo: se ven cinco y el resto se recorre en el visor */
+function mosaico(nombres, base, titulo) {
+  if (!nombres?.length) return "";
+  const g = grupo(nombres.map((n) => ({ src: `${base}${n}.webp`, mini: `${base}${n}-m.webp`, titulo })));
+  const resto = nombres.length - 5;
+  return `
+    <div class="mosaico">${nombres.slice(0, 5).map((n, i) => `
+      <button data-g="${g}" data-i="${i}" aria-label="Ampliar ${titulo}, imagen ${i + 1}"><img src="${base}${n}${i ? "-m" : ""}.webp" alt="" loading="lazy">${i === 4 && resto > 0 ? `<span>+${resto} fotos</span>` : ""}</button>`).join("")}
+    </div>
+    <p class="mosaico__ver"><button class="boton" data-g="${g}" data-i="0">Ver las ${nombres.length} fotos</button></p>`;
+}
+
 /* ---------- Digital ---------- */
 function pantalla(p) {
   const v = VIDEOS[p.id];
@@ -191,6 +203,7 @@ function proyecto(p) {
       <p class="proyecto__meta">${[p.cliente, p.cuando].filter(Boolean).join(" · ")}</p>
       <p class="proyecto__texto">${p.texto}</p>
       ${p.posgrado ? `<ul class="hice"><li>Videos de campaña</li><li>Flyers y piezas gráficas</li><li>Campaña de marketing digital</li></ul>` : ""}
+      ${p.cifra ? `<p class="proyecto__cifra"><b>${p.cifra[0]}</b><span>${p.cifra[1]}</span></p>` : ""}
       ${p.resultado ? `<p class="proyecto__resultado">${p.resultado}</p>` : ""}
       ${p.enlaces ? `<p class="proyecto__enlaces">${p.enlaces.map(([t, u]) => `<a class="boton" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</p>` : ""}
     </div>
@@ -213,7 +226,7 @@ const pct = (n) => `${n.toLocaleString("es-ES", { maximumFractionDigits: 1 })}\u
 const sello = (c, etiqueta = "p") => `<${etiqueta} class="sello${c.resultado === "Ganador" ? "" : " sello--plata"}">${c.resultado}</${etiqueta}>`;
 
 const onpe = (c, clase = "") => `<a class="boton boton--onpe ${clase}" href="${c.res.onpe}" target="_blank" rel="noopener">Verificar en la ONPE ↗</a>`;
-const retrato = (c) => `assets/politica/retrato-${c.id}.webp`;
+const retrato = (c, otra = "") => `assets/politica/retrato-${c.id}${otra}.webp?v=2`;
 const dos = (n) => `${n.toLocaleString("es-ES", { minimumFractionDigits: 2 })}\u00a0%`;
 
 function resultados(c) {
@@ -241,12 +254,25 @@ function resultados(c) {
     </div>`;
 }
 
+/* visualizaciones: totales que dio Vincent y capturas del panel de Facebook */
+function audiencia(c) {
+  const a = c.audiencia, p = c.panel;
+  const li = (lista) => lista.map(([n, t]) => `<li><b>${n.replace(/ /g, "\u00a0")}</b><span>${t}</span></li>`).join("");
+  return `
+    <div class="audiencia">
+      <ul>${li([[miles(a.total), a.texto], ...(a.detalle || [])])}</ul>
+      ${p ? `<p>${p.titulo} · <a href="assets/politica/${p.img}.webp" target="_blank" rel="noopener">ver la captura ↗</a></p><ul class="audiencia__panel">${li(p.cifras)}</ul>` : ""}
+    </div>`;
+}
+
+const reelConVistas = (url, vistas) => `<figure>${marcoFb(url)}<figcaption><b>${vistas}</b> visualizaciones en Facebook</figcaption></figure>`;
+
 function caso(c) {
   const m = MATERIAL[c.id] || {};
   return `
     <article class="bloque caso vidrio" id="c-${c.id}">
       <header class="caso__cabeza">
-        <img class="caso__foto" src="${retrato(c)}" alt="${c.nombre}" loading="lazy">
+        <img class="caso__foto" src="${retrato(c, c.otraFoto)}" alt="${c.nombre}" loading="lazy">
         <div>
           ${sello(c)}
           <h2>${c.nombre}</h2>
@@ -259,9 +285,10 @@ function caso(c) {
           ${onpe(c)}
         </div>
       </header>
+      ${audiencia(c)}
       ${pestanas([
-        ["Reels", `<div class="reels">${c.reels.map(marcoFb).join("")}</div>`],
-        ["Fotografías", laminas(m.fotos, "assets/politica/", c.nombre, "collage")],
+        ["Reels", `<div class="reels">${c.reels.map((u, i) => reelConVistas(u, c.vistas[i])).join("")}</div>`],
+        ["Fotografías", mosaico(m.fotos, "assets/politica/", c.nombre)],
         ["Resultados", resultados(c)],
       ])}
     </article>`;
@@ -299,6 +326,7 @@ function politico() {
       </div>
       <ul class="heroe__cifras">
         <li><b>4 de 5</b><span>campañas ganadas</span></li>
+        <li><b>${(CASOS.reduce((s, c) => s + c.audiencia.total, 0) / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 1 })}\u00a0M</b><span>visualizaciones de mi contenido de campaña</span></li>
         <li><b>1</b><span>Gobierno Regional: Junín</span></li>
         <li><b>3</b><span>alcaldías: Chupaca, San Agustín de Cajas y Marco</span></li>
       </ul>
@@ -366,7 +394,60 @@ function docs(lista) {
   return `<div class="docs">${lista.map((d, i) => `<button data-g="${g}" data-i="${i}" aria-label="Ampliar ${d.titulo}"><img src="${d.img}" alt="${d.titulo}" loading="lazy"></button>`).join("")}</div>`;
 }
 
+/* galería de premios: fotos grandes, del año más reciente al más antiguo (sin año, al final) */
+function galeriaPremios(lista) {
+  const orden = [...lista].sort((a, b) => (b.anio || 0) - (a.anio || 0));
+  const g = grupo(orden.map((d) => ({ src: d.img, titulo: d.titulo })));
+  return `<div class="premios-galeria">${orden.map((d, i) => `
+    <figure>
+      <button data-g="${g}" data-i="${i}" aria-label="Ampliar ${d.titulo}"><img src="${d.img}" alt="${d.titulo}" loading="lazy"></button>
+      <figcaption><b>${d.titulo}</b>${d.anio ? `<span>${d.anio}</span>` : ""}</figcaption>
+    </figure>`).join("")}</div>`;
+}
+
 const filas = (lista) => `<ul class="filas">${lista.map(([a, b, c]) => `<li><strong>${a}</strong><span>${b}</span><span>${c}</span></li>`).join("")}</ul>`;
+
+/* línea de tiempo: empleos, órdenes de servicio, premios y campañas, con su prueba al lado */
+const FILTROS = [["todo", "Todo"], ["priv", "Sector privado"], ["pub", "Sector público"], ["prem", "Premios"], ["camp", "Campañas"]];
+function recorrido() {
+  const pruebas = X.linea.flatMap((y) => y.items.map((h) => h.doc).filter(Boolean));
+  const g = grupo(pruebas.map((d) => ({ src: d.img, titulo: d.titulo })));
+  let n = 0;
+  const hito = (h) => `
+    <li class="hito hito--${h.t}" data-tipo="${h.t}">
+      <div class="hito__texto">
+        <span class="hito__fecha">${h.f}${h.dur ? ` · ${h.dur}` : ""}</span>
+        <strong>${h.h}</strong>
+        <span>${h.o}</span>
+        ${h.d ? `<p>${h.d}</p>` : ""}
+        ${h.ir ? `<button type="button" class="hito__ir" data-ir="${h.ir}">Ver las campañas →</button>` : ""}
+        ${h.baja ? `<button type="button" class="hito__ir" data-baja="${h.baja}">Ver en premios →</button>` : ""}
+      </div>
+      ${h.doc ? `<button type="button" class="hito__doc" data-g="${g}" data-i="${n++}" aria-label="Ver la prueba: ${h.doc.titulo}"><img src="${h.doc.img}" alt="${h.doc.titulo}" loading="lazy"><span>Ver prueba</span></button>` : ""}
+    </li>`;
+  return `
+    <section class="bloque vidrio recorrido" id="recorrido" data-filtro="todo">
+      <h2 class="titulo-seccion">Mi recorrido<small>Mayo de 2023 – hoy, del más reciente al más antiguo · ${X.privado.total} en el sector privado y ${X.publico.total} en el sector público (${X.publico.entidad})</small></h2>
+      <div class="recorrido__filtros" role="group" aria-label="Filtrar el recorrido">${FILTROS.map(([k, t]) => `<button type="button" class="chip-f" data-filtro="${k}" aria-pressed="${k === "todo"}">${t}</button>`).join("")}</div>
+      ${X.linea.map((y) => `<div class="recorrido__año"><h3>${y.a}</h3><ol>${y.items.map(hito).join("")}</ol></div>`).join("")}
+      <p style="margin-top:var(--e-3)"><a class="boton" href="${X.drive}" target="_blank" rel="noopener">Ver la documentación completa ↗</a></p>
+    </section>`;
+}
+document.addEventListener("click", (e) => {
+  const f = e.target.closest(".chip-f");
+  if (f) {
+    const r = f.closest(".recorrido");
+    r.dataset.filtro = f.dataset.filtro;
+    $$(".chip-f", r).forEach((b) => b.setAttribute("aria-pressed", String(b === f)));
+    $$(".hito", r).forEach((h) => (h.hidden = f.dataset.filtro !== "todo" && h.dataset.tipo !== f.dataset.filtro));
+    $$(".recorrido__año", r).forEach((y) => (y.hidden = !$$(".hito", y).some((h) => !h.hidden)));
+    return;
+  }
+  const baja = e.target.closest("[data-baja]");
+  if (baja) return void document.getElementById(baja.dataset.baja)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+  const ir = e.target.closest("[data-ir]");
+  if (ir) location.hash = ir.dataset.ir;
+});
 
 function experiencia() {
   return `
@@ -382,22 +463,14 @@ function experiencia() {
       </div>
       <img src="${X.foto}" alt="Vincent Vergara">
     </header>
-    <section class="bloque vidrio"><ul class="cifras">${X.cifras.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join("")}</ul></section>
     <section class="bloque vidrio">
-      <h2 class="titulo-seccion">Sector privado<small>${X.privado.total}</small></h2>
-      ${filas(X.privado.empleos)}
-      ${docs(X.privado.docs)}
+      <ul class="logros">${X.logros.map(([n, t, v, a]) => `<li><button type="button" ${a.baja ? `data-baja="${a.baja}"` : `data-ir="${a.ir}"`}><b>${n}</b><span>${t}</span><em>${v} →</em></button></li>`).join("")}</ul>
     </section>
-    <section class="bloque vidrio">
-      <h2 class="titulo-seccion">Sector público<small>${X.publico.total} · ${X.publico.entidad}</small></h2>
-      ${filas(X.publico.contratos)}
-      ${docs(X.publico.docs)}
-      <p style="margin-top:var(--e-3)"><a class="boton" href="${X.drive}" target="_blank" rel="noopener">Ver la documentación completa ↗</a></p>
-    </section>
-    <section class="bloque vidrio">
-      <h2 class="titulo-seccion">Premios y reconocimientos</h2>
-      ${filas(X.premios.map(([tipo, que, quien, anio]) => [que, `${tipo} · ${quien}`, anio]))}
-      ${docs(X.premiosImg)}
+    ${recorrido()}
+    <section class="bloque vidrio" id="premios">
+      <h2 class="titulo-seccion">Premios y reconocimientos<small>del más reciente al más antiguo</small></h2>
+      ${filas([...X.premios].sort((a, b) => b[3] - a[3]).map(([tipo, que, quien, anio]) => [que, `${tipo} · ${quien}`, anio]))}
+      ${galeriaPremios(X.premiosImg)}
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Mi equipo<small>Ficha técnica, abril de 2026</small></h2>
@@ -407,6 +480,8 @@ function experiencia() {
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Formación</h2>
       ${filas(X.educacion)}
+      <h3 class="subtitulo-cert" id="certificados">Mis certificados</h3>
+      ${galeriaPremios(X.certificados)}
       <p class="bajada" style="margin-top:var(--e-3);color:var(--gris)">${X.idiomas.map(([i, n]) => `${i}: ${n.toLowerCase()}`).join(" · ")} · ${X.herramientas.map(([h]) => h).join(", ")}</p>
     </section>
     ${cierre("¿Trabajamos juntos?", "Hola Vinc, vi tu experiencia y quiero conversar")}`;
@@ -423,8 +498,72 @@ function planes() {
         <ul>${incluye.map((x) => `<li>${x}</li>`).join("")}</ul>
         <a class="boton" href="${ws(`Hola Vinc, me interesa el plan ${nombre}`)}" target="_blank" rel="noopener">Quiero este plan</a>
       </article>`).join("")}</div>
+    <section class="bloque vidrio cotiza" id="cotiza">
+      <h2 class="titulo-seccion">Arma tu cotización<small>Cuéntame qué necesitas y te respondo con una propuesta a tu medida, sin compromiso</small></h2>
+      <form class="cotiza__form" data-cotiza novalidate>
+        <div class="cotiza__datos">
+          <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label>Tu marca, negocio o institución<input name="negocio" autocomplete="organization" placeholder="Opcional"></label>
+        </div>
+        <fieldset>
+          <legend>¿Qué necesitas?</legend>
+          <div class="cotiza__chips">${["Redes sociales y contenido", "Videos y reels", "Pauta en Meta, TikTok o Google", "Fotografía", "Página web", "Marketing político"].map((s) => `<label class="chip"><input type="checkbox" name="servicio" value="${s}"><span>${s}</span></label>`).join("")}</div>
+        </fieldset>
+        <div class="cotiza__cifras">
+          ${[["videos", "Videos al mes", 4, 0, 40], ["meses", "Meses trabajando juntos", 3, 1, 24], ["dias", "Días de rodaje", 1, 0, 15]].map(([n, t, v, mn, mx]) => `
+          <label class="paso-num"><span>${t}</span>
+            <div><button type="button" data-menos aria-label="Menos ${t.toLowerCase()}">−</button><input type="number" name="${n}" value="${v}" min="${mn}" max="${mx}" inputmode="numeric"><button type="button" data-mas aria-label="Más ${t.toLowerCase()}">+</button></div>
+          </label>`).join("")}
+        </div>
+        <label>Plan que te interesa
+          <select name="plan"><option>Aún no lo sé</option>${PLANES.map(([n]) => `<option>${n}</option>`).join("")}<option>Pago por resultados</option></select>
+        </label>
+        <label>Cuéntame más (opcional)<textarea name="detalle" rows="3" placeholder="Tu rubro, qué quieres lograr, fechas importantes…"></textarea></label>
+        <p class="cotiza__resumen" aria-live="polite">12 videos en 3 meses · 1 día de rodaje</p>
+        <button class="boton boton--acento" type="submit">Enviar mi cotización por WhatsApp</button>
+        <p class="cotiza__nota">Se abrirá WhatsApp con tu mensaje listo; solo falta que lo envíes.</p>
+      </form>
+    </section>
     ${cierre("¿Cuál te acomoda?", "Hola Vinc, quiero conversar sobre tus planes")}`;
 }
+
+/* ---------- cotización: arma el mensaje y lo manda por WhatsApp ---------- */
+function mensajeCotizacion(f) {
+  const d = new FormData(f), v = (k) => String(d.get(k) || "").trim();
+  const servicios = d.getAll("servicio");
+  const filas = [
+    "Hola Vinc, quiero una cotización.",
+    `Nombre: ${v("nombre")}`,
+    v("negocio") && `Marca o institución: ${v("negocio")}`,
+    servicios.length && `Necesito: ${servicios.join(", ")}`,
+    `Videos al mes: ${v("videos") || 0}`,
+    `Meses trabajando juntos: ${v("meses") || 1}`,
+    `Días de rodaje: ${v("dias") || 0}`,
+    `Plan de interés: ${v("plan")}`,
+    v("detalle") && `Detalle: ${v("detalle")}`,
+  ];
+  return filas.filter(Boolean).join("\n");
+}
+function resumenCotizacion(f) {
+  const d = new FormData(f), n = (k) => Number(d.get(k)) || 0;
+  const m = n("meses") || 1;
+  f.querySelector(".cotiza__resumen").textContent = `${n("videos") * m} videos en ${m} ${m === 1 ? "mes" : "meses"}` + (n("dias") ? ` · ${n("dias")} ${n("dias") === 1 ? "día" : "días"} de rodaje` : "");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mas], [data-menos]");
+  if (!b) return;
+  const campo = $("input", b.parentElement), paso = b.hasAttribute("data-mas") ? 1 : -1;
+  campo.value = Math.min(+campo.max, Math.max(+campo.min, (+campo.value || 0) + paso));
+  resumenCotizacion(b.closest("form"));
+});
+document.addEventListener("input", (e) => { const f = e.target.closest("[data-cotiza]"); if (f) resumenCotizacion(f); });
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-cotiza]");
+  if (!f) return;
+  e.preventDefault();
+  if (!f.nombre.value.trim()) { f.nombre.focus(); f.nombre.setCustomValidity("Escribe tu nombre para que sepa a quién responder"); f.nombre.reportValidity(); f.nombre.addEventListener("input", () => f.nombre.setCustomValidity(""), { once: true }); return; }
+  window.open(ws(mensajeCotizacion(f)), "_blank", "noopener");
+});
 
 /* ---------- videos: solo corren los que están a la vista ---------- */
 let vigia = null;
@@ -470,6 +609,42 @@ function activarDeslizar() {
   perilla.addEventListener("click", () => { if (avance < 6) abrir(); });   // toque simple o teclado
 }
 
+/* ---------- entradas al bajar y números que suben ---------- */
+const ENTRAN = ".hoja > .bloque, .hoja > nav, .hoja > section, .marcador button, .caso__cabeza, .audiencia li, .recibe > li, .metodo > li, .plan45__fases > li, .album, .mosaico button";
+let vigiaEntradas = null;
+function subir(b) {
+  const final = b.textContent, n = Number(final.replace(/\s/g, ""));
+  const t0 = performance.now();
+  const cuadro = (ahora) => {
+    const k = Math.min(1, (ahora - t0) / 1100);
+    b.textContent = k < 1 ? miles(Math.round(n * (1 - (1 - k) ** 3))) : final;
+    if (k < 1) requestAnimationFrame(cuadro);
+  };
+  requestAnimationFrame(cuadro);
+}
+function activarEntradas() {
+  vigiaEntradas?.disconnect();
+  if (quieto) return;
+  vigiaEntradas = new IntersectionObserver((es) => {
+    let orden = 0;
+    es.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      vigiaEntradas.unobserve(target);
+      const espera = Math.min(orden++, 6) * 80;
+      target.style.transitionDelay = `${espera}ms`;
+      target.classList.add("entro");
+      setTimeout(() => { target.classList.remove("por-entrar", "entro"); target.style.transitionDelay = ""; }, espera + 800);
+      const b = target.querySelector(":scope > b");
+      if (b && /^\d{1,3}(\s\d{3})+$/.test(b.textContent)) subir(b);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  $$(ENTRAN, hoja).forEach((el) => {
+    if (el.offsetParent && el.getBoundingClientRect().top < innerHeight * .92) return;
+    el.classList.add("por-entrar");
+    vigiaEntradas.observe(el);
+  });
+}
+
 /* ---------- Menú y vistas ---------- */
 const VISTAS = {
   digital: [digital, "Portafolio digital"],
@@ -500,6 +675,7 @@ function pintar() {
   activarVideos();
   activarReels(hoja);
   activarDeslizar();
+  activarEntradas();
 }
 addEventListener("hashchange", () => { cerrarVisor(); pintar(); });
 $$("[data-ws]").forEach((a) => (a.href = ws("Hola Vinc, vi tu portafolio y quiero conversar")));

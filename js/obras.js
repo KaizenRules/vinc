@@ -16,9 +16,10 @@ export const PROYECTOS = [
   {
     id: "upg-fca", titulo: "Posgrado en Administración", posgrado: true,
     reels: [
-      ["1602532170766452", "Maestría GPC"], ["2290123168147670", "Maestría AEE"], ["773549041984536", "Maestría FIN"],
-      ["706127055891368", "ADMI privado"], ["4453623921567225", "ADMI público"],
-    ].map(([id, titulo], i) => ({ tipo: "fb", url: `https://www.facebook.com/reel/${id}`, titulo, mini: `assets/trabajos/upg-fca-reel-${i + 1}.webp`, vertical: true })),
+      ["1602532170766452", "Maestría GPC", "5 911"], ["2290123168147670", "Maestría AEE", "6 465"], ["773549041984536", "Maestría FIN", "4 481"],
+      ["706127055891368", "ADMI privado", "2 040"], ["4453623921567225", "ADMI público", "2 212"],
+    ].map(([id, titulo, vistas], i) => ({ vistas, tipo: "fb", url: `https://www.facebook.com/reel/${id}`, titulo, mini: `assets/trabajos/upg-fca-reel-${i + 1}.webp`, vertical: true })),
+    cifra: ["21 109", "visualizaciones en Facebook de estos cinco videos"],
     cliente: "UNCP · Huancayo", cuando: "2024 – 2026",
     texto: "Estrategia de marketing digital para la admisión de maestrías y doctorado: videos de campaña, pauta, brochures, calendarios y piezas para WhatsApp.",
     resultado: "Resolución de reconocimiento por récord histórico de ingresantes con trafficking digital (2024).",
@@ -49,7 +50,7 @@ export const PROYECTOS = [
     id: "hys", titulo: "Clínica H&S", cliente: "Huancayo · Audiovisual",
     texto: "Idea, grabación y edición de videos: la campaña de Santiago en redes y el aniversario número 18 de la clínica.",
     reels: [
-      { tipo: "tt", id: "7530032929767066885", titulo: "Reel de Santiago", mini: "assets/trabajos/hys-2-m.webp", vertical: true },
+      { tipo: "tt", id: "7530032929767066885", titulo: "Reel de Santiago", vistas: "1 501", mini: "assets/trabajos/hys-2-m.webp", vertical: true },
       { tipo: "fuera", url: "https://www.tiktok.com/@hyssaludocupacional", titulo: "Más reels", mini: "assets/trabajos/hys-1-m.webp", vertical: true },
     ],
   },
@@ -79,9 +80,9 @@ export const CINTA = [
 
 /* de la ficha técnica (abril de 2026) */
 export const EQUIPO = [
-  ["Cámaras", ["Sony A7C II (full frame)", "Sony A6700", "Dron DJI Mini 4 Pro"]],
-  ["Lentes", ["Sigma Art 85 mm f/1.4", "Sigma 30 mm f/1.4", "Tamron 17-70 mm f/2.8", "Sony 16-50 mm", "Filtros ND variables"]],
+  ["Cámaras", ["Sony A7C II (full frame)", "Sony A6700", "DJI Osmo Pocket 4P", "Dron DJI Mini 5 Pro"]],
+  ["Lentes", ["Sigma Art 85 mm f/1.4", "Sigma 30 mm f/1.4", "Viltrox 50 mm f/2.0", "Sony 24 mm f/2.8", "Sony 16-50 mm", "Filtros ND variables"]],
   ["Sonido", ["Hollyland Lark M2", "Rode NT1-A", "Interfaz Focusrite Solo"]],
   ["Luz y apoyo", ["Estabilizador DJI RS4 Mini", "Flash Godox V1 Pro", "2 barras LED RGB", "Trípode y rebotadores"]],
-  ["Edición", ["Laptop Acer Predator · Core i9 · RTX"]],
+  ["Edición", ["PC MSI · RTX 5070", "Laptop Acer Predator · Core i9 · RTX 4060", "Laptop Asus Zephyrus G14 · RTX 2060"]],
 ];
