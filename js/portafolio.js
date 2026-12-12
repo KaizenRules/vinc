@@ -416,22 +416,46 @@ function docs(lista) {
   return `<div class="docs">${lista.map((d, i) => `<button data-g="${g}" data-i="${i}" aria-label="Ampliar ${d.titulo}"><img src="${d.img}" alt="${d.titulo}" loading="lazy"></button>`).join("")}</div>`;
 }
 
-/* barra lateral: certificados y reconocimientos en filas, del más nuevo al más antiguo; al tocar uno se abre ampliado */
-let listaBarra = [];
-(function barraCertificados() {
-  const ul = document.getElementById("barraCert");
-  if (!ul) return;
-  const orden = [...X.premiosImg, ...X.certificados].sort((a, b) => (b.anio || 0) - (a.anio || 0));
-  listaBarra = orden.map((d) => ({ src: d.img, titulo: d.titulo }));
-  grupos = [listaBarra];   // el grupo 0 es siempre la lista de la barra
-  const g = 0;
-  ul.innerHTML = orden.map((d, i) => `<li><button type="button" data-g="${g}" data-i="${i}" aria-label="Ver ${d.titulo}"><b>${d.anio || "—"}</b><span>${d.titulo}</span></button></li>`).join("");
+/* barra lateral: un solo acceso a los certificados, con tres miniaturas en abanico */
+(function accesoCertificados() {
+  const b = document.getElementById("barraCert");
+  if (!b) return;
+  const total = X.premiosImg.length + X.certificados.length;
+  const muestra = ["resolucion-007-2025", "filmmaking", "flappsip-reconocimiento"];
+  b.innerHTML = `<span class="barra__abanico" aria-hidden="true">${muestra.map((m) => `<img src="assets/certificados/${m}.webp" alt="" loading="lazy">`).join("")}</span>
+    <b>${total}</b><span>certificados y reconocimientos</span><em>Ver todos →</em>`;
+  b.addEventListener("click", () => {
+    if (location.hash !== "#experiencia") { history.pushState(null, "", "#experiencia"); pintar(); }
+    requestAnimationFrame(() => document.getElementById("premios")?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }));
+  });
 })();
 
-document.getElementById("barraCert")?.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-g]");
-  if (b) abrirVisor(0, Number(b.dataset.i), b);
-});
+/* certificados en Experiencia: cinco destacados grandes y el resto por tema, detrás de botones */
+function certificados() {
+  const todos = [...X.premiosImg, ...X.certificados];
+  const por = (clave) => todos.find((d) => d.img.endsWith(`/${clave}.webp`));
+  const DESTACADOS = [
+    ["resolucion-007-2025", "Récord de ingresantes", "Resolución · FIC – UNCP"],
+    ["informe-002-2026", "Récord en Ingeniería Civil", "Informe técnico · UNCP"],
+    ["informe-004-2026", "Más ingresantes en Metalúrgica", "Informe técnico · UNCP"],
+    ["flappsip-reconocimiento", "Congreso FLAPPSIP", "Reconocimiento internacional"],
+    ["resolucion-003-2025", "Mallas curriculares", "Resolución · UPG – FCA"],
+  ].map(([clave, titulo, detalle]) => ({ ...por(clave), corto: titulo, detalle })).filter((d) => d.img);
+  const MARKETING = ["filmmaking", "digital-brand-redes", "fotografia-publicitaria", "zegel-social-media-ads", "zegel-community-manager", "digital-brand-tiktok-ads"];
+  const usados = new Set([...DESTACADOS.map((d) => d.img), ...MARKETING.map((c) => por(c)?.img)]);
+  const reconocimientos = [...X.premiosImg.filter((d) => !usados.has(d.img)), por("mentes-emprendedoras")].filter(Boolean);
+  reconocimientos.forEach((d) => usados.add(d.img));
+  const g = grupo(DESTACADOS.map((d) => ({ src: d.img, titulo: d.titulo })));
+  return `
+    <div class="destacados">${DESTACADOS.map((d, i) => `
+      <button type="button" data-g="${g}" data-i="${i}" aria-label="Ampliar ${d.titulo}"><img src="${d.img}" alt="" loading="lazy"><b>${d.corto}</b><span>${d.detalle} · ${d.anio}</span></button>`).join("")}
+    </div>
+    <div class="vitrina mas-certificados">${pestanas([
+      ["Reconocimientos", galeriaPremios(reconocimientos)],
+      ["Marketing y publicidad", galeriaPremios(MARKETING.map(por).filter(Boolean))],
+      ["Otros cursos", galeriaPremios(todos.filter((d) => !usados.has(d.img)))],
+    ])}</div>`;
+}
 
 /* galería de premios: fotos grandes, del año más reciente al más antiguo (sin año, al final) */
 function galeriaPremios(lista) {
@@ -507,9 +531,11 @@ function experiencia() {
     </section>
     ${recorrido()}
     <section class="bloque vidrio" id="premios">
-      <h2 class="titulo-seccion">Premios y reconocimientos<small>del más reciente al más antiguo</small></h2>
+      <h2 class="titulo-seccion">Certificados y reconocimientos<small>toca uno para verlo grande</small></h2>
+      ${certificados()}
+      <details class="lista-premios"><summary>Ver la lista completa de premios</summary>
       ${filas([...X.premios].sort((a, b) => b[3] - a[3]).map(([tipo, que, quien, anio]) => [que, `${tipo} · ${quien}`, anio]))}
-      ${galeriaPremios(X.premiosImg)}
+      </details>
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Mi equipo<small>Ficha técnica interactiva</small></h2>
@@ -520,8 +546,6 @@ function experiencia() {
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Formación</h2>
       ${filas(X.educacion)}
-      <h3 class="subtitulo-cert" id="certificados">Mis certificados</h3>
-      ${galeriaPremios(X.certificados)}
       <p class="bajada" style="margin-top:var(--e-3);color:var(--gris)">${X.idiomas.map(([i, n]) => `${i}: ${n.toLowerCase()}`).join(" · ")} · ${X.herramientas.map(([h]) => h).join(", ")}</p>
     </section>
     ${cierre("¿Trabajamos juntos?", "Hola Vinc, vi tu experiencia y quiero conversar")}`;
@@ -698,7 +722,7 @@ const hoja = $("#hoja");
 function pintar() {
   const clave = location.hash.slice(1);
   const v = VISTAS[clave] ? clave : "digital";
-  grupos = [listaBarra];
+  grupos = [];
   cines = [];
   vigiaReels?.disconnect();
   vigiaReels = null;

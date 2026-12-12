@@ -606,40 +606,16 @@ h3 { font-size: 1.05rem; }
 @media (max-width: 1000px), (max-height: 720px) { .barra__tarjeta { display: none; } }
 
 /* reconocimientos en la barra lateral: cuatro documentos y enlace a la sección completa */
-.barra__cert { display: block; margin-top: auto; padding: var(--e-2); border-radius: 18px; background: rgba(var(--sup), .62); box-shadow: var(--sombra); text-decoration: none; color: var(--tinta); }
-.barra__cert .menu__titulo { margin: 0 0 var(--e-2); padding: 0; }
-.barra__cert__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.barra__cert__fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid rgba(0, 0, 0, .08); }
-.barra__cert__ver { display: block; margin-top: var(--e-2); font-size: .8rem; line-height: 1.3; color: var(--gris); }
-.barra__cert__ver b { color: var(--tinta); }
-.barra__cert__ver i { display: block; margin-top: 2px; font-style: normal; font-weight: 500; color: var(--acento-texto); }
-.barra__cert:hover .barra__cert__ver i { text-decoration: underline; }
-@media (max-width: 1000px), (max-height: 820px) { .barra__cert { display: none; } }
 @media (max-height: 820px) { .barra__tarjeta { margin-top: auto; } }
 
 /* versión compacta: cuatro documentos en fila y la tarjeta sin foto */
-.barra__cert__fotos { grid-template-columns: repeat(4, 1fr); }
-.barra__cert__fotos img { aspect-ratio: 3 / 4; }
 .barra__tarjeta { grid-template-columns: 1fr; }
 /* alturas: con poca altura se muestran los reconocimientos; la tarjeta de contacto, solo con más */
 @media (max-height: 940px) { .barra__tarjeta { display: none; } }
-@media (max-height: 820px) and (min-height: 781px) { .barra__cert { display: block; } }
-@media (max-height: 780px) { .barra__cert { display: none; } }
 @media (min-height: 861px) and (max-height: 940px) {
-  .barra__cert__fotos { grid-template-columns: 1fr 1fr; }
-  .barra__cert__fotos img { aspect-ratio: 4 / 3; }
 }
 
 /* certificados en la barra: lista de filas con scroll propio, del más nuevo al más antiguo */
-.barra__cert { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; margin-top: 0; padding: var(--e-2) var(--e-1) var(--e-1) var(--e-2); }
-.barra__cert ul { list-style: none; margin: 0; padding: 0 6px 0 0; overflow-y: auto; display: grid; gap: 6px; scrollbar-width: thin; }
-.barra__cert li button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; padding: 8px 10px; border-radius: 12px; background: rgba(var(--sup), .8); border: 1px solid rgba(0, 0, 0, .06); cursor: pointer; font-size: .76rem; line-height: 1.25; color: var(--tinta); transition: background .15s, transform .15s; }
-.barra__cert li button:hover { background: var(--papel); transform: translateX(2px); }
-.barra__cert li button:focus-visible { outline: 2px solid var(--acento); }
-.barra__cert li b { font-size: .78rem; color: var(--acento-texto); font-weight: 700; }
-.barra__cert li span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-height: 940px) and (min-height: 721px) { .barra__cert { display: flex; } }
-@media (max-height: 720px) { .barra__cert { display: none; } }
 
 /* franja de alcance destacada: etiqueta de especialidad y halo azul */
 .alcance { position: relative; border-color: rgba(36, 71, 255, .35); box-shadow: 0 0 0 4px rgba(36, 71, 255, .08), 0 0 46px 4px rgba(36, 71, 255, .24), 0 22px 60px -26px rgba(36, 71, 255, .5); background-image: radial-gradient(ellipse 60% 90% at 50% 40%, rgba(36, 71, 255, .09), transparent 70%); }
@@ -690,7 +666,6 @@ h3 { font-size: 1.05rem; }
 .tema::before { content: "☾"; }
 [data-tema="noche"] .tema::before { content: "☀"; }
 
-@media (max-width: 820px) { .barra__cert { display: none; } }   /* en el celular la barra es un menú arriba: sin lista de certificados */
 
 /* fotográfico: tres segmentos con botones */
 .segmentos { padding: var(--e-2); }
@@ -699,3 +674,37 @@ h3 { font-size: 1.05rem; }
 .albumes--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .albumes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1200px) { .albumes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .albumes--4 .album { aspect-ratio: 3 / 4; } }
+
+/* certificados: acceso en la barra */
+.barra__logros { display: grid; justify-items: center; gap: 2px; width: 100%; margin-top: auto; padding: var(--e-3) var(--e-2) var(--e-2); border-radius: 18px; background: rgba(var(--sup), .62); box-shadow: var(--sombra); border: 1px solid var(--vidrio-borde); cursor: pointer; text-align: center; color: var(--tinta); transition: translate .25s var(--curva); }
+.barra__logros:hover { translate: 0 -3px; }
+.barra__logros b { font-weight: 300; font-size: 2.4rem; line-height: 1; color: var(--acento-texto); }
+.barra__logros > span { font-size: .8rem; line-height: 1.3; }
+.barra__logros em { margin-top: 6px; font-style: normal; font-weight: 500; font-size: .8rem; color: var(--acento-texto); }
+.barra__abanico { position: relative; width: 100%; height: 74px; margin-bottom: var(--e-2); }
+.barra__abanico img { position: absolute; left: 50%; top: 0; width: 92px; height: 70px; object-fit: cover; object-position: top; border-radius: 8px; background: #fff; border: 2px solid #fff; box-shadow: 0 8px 18px -8px rgba(10, 16, 48, .5); translate: -50% 0; transition: rotate .3s var(--curva), translate .3s var(--curva); }
+.barra__abanico img:nth-child(1) { rotate: -9deg; translate: -82% 4px; }
+.barra__abanico img:nth-child(3) { rotate: 9deg; translate: -18% 4px; }
+.barra__logros:hover img:nth-child(1) { rotate: -13deg; translate: -94% 4px; }
+.barra__logros:hover img:nth-child(3) { rotate: 13deg; translate: -6% 4px; }
+@media (max-height: 880px) { .barra__abanico { display: none; } .barra__logros { padding: var(--e-2); grid-template-columns: auto 1fr; column-gap: var(--e-2); align-items: center; text-align: left; justify-items: start; } .barra__logros b { font-size: 1.7rem; } .barra__logros em { grid-column: 1 / -1; margin-top: 2px; } }
+@media (max-width: 820px), (max-height: 600px) { .barra__logros { display: none; } }
+
+/* certificados en Experiencia */
+.destacados { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e-2); }
+.destacados button { display: flex; flex-direction: column; gap: 4px; padding: 0; text-align: left; cursor: zoom-in; color: var(--tinta); }
+.destacados img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 14px; background: #fff; box-shadow: var(--sombra); margin-bottom: 4px; transition: translate .3s var(--curva); }
+.destacados button:hover img { translate: 0 -5px; }
+.destacados b { font-weight: 500; font-size: .95rem; line-height: 1.25; }
+.destacados span { font-size: .78rem; color: var(--gris); }
+.mas-certificados { margin-top: var(--e-4); }
+.mas-certificados .premios-galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lista-premios { margin-top: var(--e-4); }
+.lista-premios summary { cursor: pointer; font-weight: 500; color: var(--acento-texto); padding: var(--e-1) 0; }
+@media (max-width: 1100px) {
+  /* carrusel: se desliza de lado en vez de apilarse */
+  .destacados { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--e-2); }
+  .destacados button { flex: 0 0 200px; scroll-snap-align: start; }
+}
+@media (max-width: 640px) { .destacados button { flex-basis: 62%; } .mas-certificados .premios-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mas-certificados .pestanas__botones { grid-template-columns: repeat(3, auto); justify-content: stretch; } .mas-certificados .pestanas__botones button { font-size: .74rem; padding: 8px 4px; white-space: normal; line-height: 1.2; overflow-wrap: anywhere; } }
