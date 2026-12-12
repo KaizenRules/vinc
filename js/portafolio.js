@@ -3,6 +3,7 @@ import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
 import { SERIES } from "./fotos.js?v=13.4";
 import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.5";
 import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.4";
+import { ESCENAS } from "./equipos.js?v=1";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
 import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
@@ -314,6 +315,10 @@ const ICONOS = {
 };
 const icono = (n) => `<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n]}</svg>`;
 const ficha = `<a class="boton boton--acento" href="assets/ficha-tecnica-equipos.pdf" target="_blank" rel="noopener">Ver la ficha técnica de equipos (PDF)</a>`;
+/* escenas de equipos: cada equipo muestra su ficha al pasar el mouse, enfocar o tocar */
+const vitrina = () => `<div class="vitrina"><p class="est__ayuda">Pasa el mouse o toca un equipo para ver cuál es.</p>${pestanas(ESCENAS.map((e) => [e.titulo, `
+  <div class="est"><img src="assets/equipos/${e.id}.webp?v=1" width="${e.ancho}" height="${e.alto}" loading="lazy" alt="Mis equipos: ${e.titulo.toLowerCase()}">
+  ${e.zonas.map(([n, nota, x, y, w, h]) => `<button type="button" class="est__zona${x + w / 2 < 28 ? " izq" : x + w / 2 > 72 ? " der" : ""}${y + h / 2 < 45 ? " abajo" : ""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><span><b>${n}</b>${nota}</span></button>`).join("")}</div>`]))}</div>`;
 const DIAS = [7, 7, 21, 10];   // duración de cada fase del plan
 
 function politico() {
@@ -367,6 +372,7 @@ function politico() {
     </section>
     <section class="bloque vidrio">
       <h2 class="titulo-seccion">Los equipos que llevo</h2>
+      ${vitrina()}
       <ul class="recibe equipos">${EQUIPO.map(([t, l], i) => `<li>${icono(["camara", "lente", "sonido", "luz", "laptop"][i])}<h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ul>
       <p class="equipos__boton">${ficha}</p>
     </section>
@@ -389,7 +395,7 @@ function fotografia() {
     </button>`;
   }).join("");
   return `
-    ${portada("Fiestas, retratos y noche en los Andes.", "Hay noches que merecen quedarse.", "Yo solo quiero guardarlas como fueron: la luz, la gente y ese instante que no vuelve.", "Me especializo en fotografía tradicional documental, retratos y street photography.")}
+    ${portada("Lo que vives hoy, lo recuerdas siempre.", "Hay noches que merecen quedarse.", "Yo solo quiero guardarlas como fueron: la luz, la gente y ese instante que no vuelve.", "Me especializo en fotografía tradicional documental, retratos y street photography.")}
     <section class="bloque vidrio albumes">${cuadros}</section>
     ${cierre("¿Quieres fotos que se sientan?", "Hola Vinc, vi tu portafolio fotográfico y quiero cotizar una sesión")}`;
 }
@@ -496,7 +502,8 @@ function experiencia() {
       ${galeriaPremios(X.premiosImg)}
     </section>
     <section class="bloque vidrio">
-      <h2 class="titulo-seccion">Mi equipo<small>Ficha técnica, abril de 2026</small></h2>
+      <h2 class="titulo-seccion">Mi equipo<small>Ficha técnica interactiva</small></h2>
+      ${vitrina()}
       <ul class="pasos">${EQUIPO.map(([t, l]) => `<li><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></li>`).join("")}</ul>
       <p style="margin-top:var(--e-4)">${ficha}</p>
     </section>
@@ -704,6 +711,9 @@ addEventListener("hashchange", () => { cerrarVisor(); pintar(); });
 $$("[data-ws]").forEach((a) => (a.href = ws("Hola Vinc, vi tu portafolio y quiero conversar")));
 
 hoja.addEventListener("click", (e) => {
+  const zona = e.target.closest(".est__zona");
+  $$(".est__zona.on", hoja).forEach((z) => { if (z !== zona) z.classList.remove("on"); });
+  if (zona) return zona.classList.toggle("on");
   const clip = e.target.closest("[data-clip]");
   if (clip) return verClip(clip);
   const pestana = e.target.closest("[role=tab]");
