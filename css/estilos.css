@@ -558,3 +558,10 @@ h3 { font-size: 1.05rem; }
 }
 @keyframes avance { from { transform: scaleX(0); } }
 .barra__pie .boton { text-align: center; line-height: 1.3; }
+
+/* cifra grande de la portada digital */
+.alcance { text-align: center; }
+.alcance__num { margin: 0; font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--acento); }
+.alcance__txt { margin: var(--e-1) 0 var(--e-3); font-size: 1.1rem; }
+.alcance ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-2) var(--e-4); color: var(--gris); font-size: .92rem; }
+.alcance li b { display: block; font-size: 1.3rem; color: inherit; }
