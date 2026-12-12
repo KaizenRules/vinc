@@ -15,6 +15,7 @@ export const CASOS = [
   {
     id: "mallma", nombre: "Arnoldo Mallma", cargo: "Gobernador regional de Junín",
     resultado: "Ganador", rol: "Marketing",
+    hice: ["Guionización y desarrollo audiovisual", "Desarrollo de piezas audiovisuales y gráficas secundarias", "Piezas gráficas para la última recta de la campaña"],
     reels: ["2240759643517835", "1209996651698306", "1625967485493997", "2379992686149058"].map(reel),
     vistas: ["19 mil", "77 mil", "71 mil", "7 484"],
     audiencia: { total: 380000, texto: "visualizaciones de mis videos", detalle: [["204 340", "en Facebook"], ["175 660", "en TikTok"]] },
@@ -27,6 +28,7 @@ export const CASOS = [
   {
     id: "neko", nombre: "Neko · J. C. Inga Barrera", cargo: "Alcalde provincial de Chupaca",
     resultado: "Ganador", rol: "Jefe de marketing",
+    hice: ["Cobertura de foto y video de las actividades de campaña", "Difusión y plan de marketing digital para la última recta de la campaña", "Plan semanal de contenidos", "Asesoría en comunicación visual y desarrollo de proyectos"],
     reels: ["1976975017017148", "1344769207732720", "2296268947881149", "2076949806278551"].map(reel),
     otraFoto: "-2",
     vistas: ["12 mil", "8 648", "14 mil", "22 mil"],
@@ -56,6 +58,7 @@ export const CASOS = [
   {
     id: "kenyi", nombre: "Kenyi Tumialán", cargo: "Alcalde distrital de Marco, Jauja",
     resultado: "Ganador", rol: "Jefe de marketing",
+    hice: ["Calendario de contenidos", "Cobertura en video de las actividades de pre-campaña", "Videos con inteligencia artificial de los proyectos a desarrollarse", "Perspectiva audiovisual del distrito al que postula", "Asesoría de imagen"],
     reels: ["1706227390457247", "4430965380495686", "4607359292914902", "2797808790602992"].map(reel),
     vistas: ["1 346", "4 571", "2 893", "5 882"],
     audiencia: { total: 46109, texto: "visualizaciones durante mi campaña, entre ambas redes" },
@@ -68,6 +71,7 @@ export const CASOS = [
   {
     id: "quispe", nombre: "Guillermo Quispe", cargo: "Candidato a la alcaldía provincial de Huancavelica",
     resultado: "2.º lugar", rol: "Creador audiovisual",
+    hice: ["Perspectiva digital de proyectos para la región", "Cobertura en video de las actividades de pre-campaña", "Videos de marketing", "Plan semanal de contenidos", "Asesoría de imagen"],
     reels: ["2786211031780439", "1549697059800649", "1556038972452149", "1411636167056234"].map(reel),
     vistas: ["5 648", "9 927", "12 mil", "9 326"],
     audiencia: { total: 308775, texto: "visualizaciones de los 10 videos que hice, entre ambas redes", detalle: [["≈ 4 millones", "de visualizaciones de su página, que trabajamos en equipo (aproximado)"]] },

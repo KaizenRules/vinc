@@ -6,7 +6,7 @@ import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=1
 import { ESCENAS } from "./equipos.js?v=1";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
-import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
+import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.3";
 import { MATERIAL } from "./politica-img.js?v=15.3";
 
 const $ = (s, r = document) => r.querySelector(s);
