@@ -27,19 +27,19 @@ export const PROYECTOS = [
   },
   {
     id: "upg-fic", titulo: "Posgrado en Ingeniería Civil", posgrado: true, cliente: "UNCP · Huancayo", cuando: "2026",
-    kpis: [["761 235", "visualizaciones orgánicas en Facebook"], ["799", "clientes potenciales"], ["111", "postulantes, +91,38 % frente al proceso anterior"]],
+    kpis: [["761 235", "de alcance orgánico en Facebook"], ["799", "clientes potenciales"], ["111", "postulantes, +91,38 % frente al proceso anterior"]],
     texto: "Campaña de admisión de la Unidad de Posgrado en Ingeniería Civil: videos de sus programas, piezas gráficas y publicidad en redes.",
   },
   {
     id: "upg-fimm", titulo: "Posgrado en Ingeniería Metalúrgica y de Materiales", posgrado: true, cliente: "UNCP · Huancayo", cuando: "2026",
-    kpis: [["73 800", "visualizaciones en la campaña"], ["635", "clientes potenciales desde el enlace"], ["78", "ingresantes, +34,48 % frente al proceso anterior"]],
+    kpis: [["73 800", "de alcance en la campaña"], ["635", "clientes potenciales desde el enlace"], ["78", "ingresantes, +34,48 % frente al proceso anterior"]],
     resultado: "21 300 espectadores y 635 clics en el enlace, que se convirtieron en clientes potenciales (informe de resultados, mayo de 2026).",
     texto: "Campaña de admisión de la Unidad de Posgrado en Ingeniería Metalúrgica y de Materiales: videos, piezas gráficas y publicidad en redes.",
   },
   {
     id: "upg-fcap", titulo: "Posgrado en Ciencias Aplicadas", posgrado: true, cliente: "UNCP · Tarma", cuando: "2026",
     reels: ["3972076143086578", "1747701086253851", "1537186434480858"].map((id, i) => ({ tipo: "fb", url: `https://www.facebook.com/reel/${id}`, titulo: `Reel ${i + 1}`, vertical: true })),
-    kpis: [["235 244", "visualizaciones orgánicas en Facebook"], ["235", "clientes potenciales"], ["26", "postulantes a la maestría en Gestión Educativa y Didáctica"]],
+    kpis: [["235 244", "de alcance orgánico en Facebook"], ["235", "clientes potenciales"], ["26", "postulantes a la maestría en Gestión Educativa y Didáctica"]],
     resultado: "Los 5 reels que hicimos llegaron a 66 210 visualizaciones orgánicas entre Facebook y TikTok.",
     texto: "Campaña de admisión de agosto de 2026 de la Unidad de Posgrado de la Facultad de Ciencias Aplicadas: videos de la maestría en Gestión Educativa y Didáctica, flyers y publicidad en redes.",
   },
@@ -82,11 +82,11 @@ export const REDES = [
 
 /* total de las campañas de tres posgrados de la UNCP (paneles de Facebook e informe de resultados 2026) */
 export const ALCANCE = {
-  total: "1 070 279", texto: "visualizaciones en las campañas de tres posgrados de la UNCP",
-  partes: [["761 235", "Ingeniería Civil"], ["235 244", "Ciencias Aplicadas"], ["73 800", "Ingeniería Metalúrgica"]],
+  total: "1 849 734", texto: "de alcance en las campañas de cuatro posgrados de la UNCP",
+  partes: [["779 455", "Administración"], ["761 235", "Ingeniería Civil"], ["235 244", "Ciencias Aplicadas"], ["73 800", "Ingeniería Metalúrgica"]],
 };
 export const CINTA = [
-  "1 070 279 visualizaciones en campañas de posgrados de la UNCP",
+  "1 849 734 de alcance en campañas de posgrados de la UNCP",
   "2 récords históricos de ingresantes en la UNCP",
   "Placa Best Trafficking Work · FLAPPSIP 2026",
   "4 campañas políticas ganadas",

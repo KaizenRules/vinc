@@ -2,7 +2,7 @@
 import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
 import { SERIES } from "./fotos.js?v=13.3";
 import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.4";
-import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.1";
+import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.2";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
 import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
