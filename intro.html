@@ -143,7 +143,7 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
 </head>
 <body>
 <main class="escena">
-  <video class="ciudad" muted loop playsinline preload="none" poster="assets/intro/ciudad.jpg" aria-hidden="true"></video>
+  <img class="ciudad" src="assets/intro/ciudad.jpg" alt="" aria-hidden="true" decoding="async">
   <div class="velo"></div>
   <div class="halo"></div>
   <div class="piso"></div>
@@ -342,7 +342,8 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
     const CAJA = { x: 840, y: 220, w: 880, h: 1176 };        // zona del bucle dentro del cuadro 2560x1440
     const gl = lienzo.getContext("webgl", { premultipliedAlpha: true });
     const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const video = (src, loop) => Object.assign(document.createElement("video"), { src, loop, muted: true, playsInline: true, preload: "auto" });
+    const movilChico = matchMedia("(max-width: 760px)").matches;
+    const video = (src, loop) => Object.assign(document.createElement("video"), { src, loop, muted: true, playsInline: true, preload: "auto", disablePictureInPicture: true });
     let bucle, foto, accion = null, prog, inicio = 0, alAcabar = null, pintado = false;
 
     function sitio(k) {                                       // k = 0 en reposo, 1 cubriendo la pantalla
@@ -412,6 +413,7 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
     if (gl && !sinMovimiento && !navigator.connection?.saveData) {
       bucle = video("assets/intro/personaje-bucle.mp4", true);
       foto = video("assets/intro/personaje-foto.mp4", false);
+      if (movilChico) { foto.preload = "none"; setTimeout(() => foto.load(), 5000); }   // en el celular, el segundo video espera a que el primero ya corra
       preparar();
       bucle.play().catch(() => {});
       requestAnimationFrame(cuadro);
@@ -462,10 +464,13 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
   addEventListener("pageshow", (e) => { if (e.persisted) cerrar(); });   // al volver atrás
 
   /* el video de fondo solo se descarga si conviene */
+  /* en el celular se queda la foto: algunos navegadores móviles sacan el video de la página y lo muestran en su reproductor */
   const ciudad = document.querySelector(".ciudad");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
-    ciudad.src = "assets/intro/ciudad.mp4";
-    ciudad.play().catch(() => {});
+  if (matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+    const v = Object.assign(document.createElement("video"), { className: "ciudad", muted: true, loop: true, playsInline: true, src: "assets/intro/ciudad.mp4", poster: "assets/intro/ciudad.jpg" });
+    v.setAttribute("aria-hidden", "true"); v.disablePictureInPicture = true;
+    ciudad.after(v);
+    v.play().catch(() => v.remove());
   }
 
   const modo = document.getElementById("modo");

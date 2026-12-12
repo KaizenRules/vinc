@@ -19,28 +19,32 @@ let grupos = [];
 const grupo = (lista) => grupos.push(lista) - 1;   // lista: [{src, titulo}]
 
 /* ---------- piezas comunes ---------- */
-const presentacion = () => `
+const CIFRAS_YO = [["+4", "años"], ["4", "campañas ganadas"], ["2", "récords de ingreso"]];
+const presentacion = (cifras = CIFRAS_YO) => {
+  const foto = typeof cifras === "string";   // en fotografía: una frase y solo las redes de imagen, sin cifras
+  return `
   <aside class="yo">
     <img src="${X.foto}" alt="Vincent Vergara">
     <div>
       <h2>Vincent Vergara</h2>
       <p>Marketing, foto y video. Huancayo, Perú.</p>
-      <ul><li><b>+4</b>años</li><li><b>4</b>campañas ganadas</li><li><b>2</b>récords de ingreso</li></ul>
+      ${foto ? `<p class="yo__esp">${cifras}</p>` : `<ul>${cifras.map(([n, l]) => `<li><b>${n}</b>${l}</li>`).join("")}</ul>`}
       <p class="yo__redes">
-        ${REDES.filter(([, , url]) => url).map(([, nombre, url]) => `<a class="boton" href="${url}" target="_blank" rel="noopener">${nombre}</a>`).join("")}
+        ${REDES.filter(([, nombre, url]) => url && (!foto || ["Behance", "Instagram"].includes(nombre))).map(([, nombre, url]) => `<a class="boton" href="${url}" target="_blank" rel="noopener">${nombre}</a>`).join("")}
         <a class="boton boton--ws" href="${ws("Hola Vinc, vi tu portafolio y quiero conversar")}" target="_blank" rel="noopener">WhatsApp</a>
       </p>
     </div>
   </aside>`;
+};
 
-const portada = (h1, frase, bajada) => `
+const portada = (h1, frase, bajada, cifras) => `
   <header class="bloque portada portada--yo vidrio">
     <div>
       <h1>${h1}</h1>
       <p class="mano">${frase}</p>
       ${bajada ? `<p class="bajada">${bajada}</p>` : ""}
     </div>
-    ${presentacion()}
+    ${presentacion(cifras)}
   </header>`;
 
 /* cierre de todas las vistas: deslizar para ver el contacto + redes */
@@ -385,7 +389,7 @@ function fotografia() {
     </button>`;
   }).join("");
   return `
-    ${portada("Fiestas, retratos y noche en los Andes.", "luz, gente y fiesta", "Toca un álbum para recorrer sus fotos.")}
+    ${portada("Fiestas, retratos y noche en los Andes.", "luz, gente y fiesta", "Toca un álbum para recorrer sus fotos.", "Me especializo en fotografía tradicional documental, retratos y street photography.")}
     <section class="bloque vidrio albumes">${cuadros}</section>
     ${cierre("¿Quieres fotos que se sientan?", "Hola Vinc, vi tu portafolio fotográfico y quiero cotizar una sesión")}`;
 }
