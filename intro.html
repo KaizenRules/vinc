@@ -146,9 +146,20 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
 .ficha-prog__barra i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--acento); transition: width .7s cubic-bezier(.2,.8,.2,1); }
 .ficha-prog b { display: block; margin-top: 6px; font-size: 1.5rem; color: var(--acento); }
 .ficha-prog button { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 1.4rem; cursor: pointer; color: inherit; }
+
+/* pantalla de carga: tu firma se llena de azul según llega lo que se ve; se quita apenas está listo */
+.carga { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; background: var(--fondo); transition: opacity .45s var(--curva), visibility .45s; animation: rendirse 0s 8s forwards; }
+.carga div { position: relative; width: min(60vw, 340px); aspect-ratio: 988 / 501; animation: aparece .3s ease .2s both; }
+.carga i { position: absolute; inset: 0; background: rgba(36,71,255,.16); mask: url(assets/marca/firma-crema.png) center / contain no-repeat; }
+.carga i + i { background: var(--acento); clip-path: inset(0 calc(100% - var(--avance, 0%)) 0 0); transition: clip-path .25s linear; }
+.carga.fuera { opacity: 0; visibility: hidden; }
+@keyframes rendirse { to { visibility: hidden; } }
+.cargando .escena * { animation-play-state: paused !important; }
 </style>
+<link rel="preload" as="image" href="assets/marca/firma-crema.png">
 </head>
-<body>
+<body class="cargando">
+<div class="carga" role="status" aria-label="Cargando el portafolio"><div><i></i><i></i></div></div>
 <main class="escena">
   <img class="ciudad" src="assets/intro/ciudad.jpg" alt="" aria-hidden="true" decoding="async">
   <div class="velo"></div>
@@ -432,6 +443,7 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
       v.play().catch(fin);
     }
     return {
+      video: () => bucle,
       fotografiar: (fin) => hacer(foto, fin),
       volver() {
         accion = null; alAcabar = null;
@@ -439,6 +451,23 @@ body.noche .ficha-prog { background: rgba(20,26,66,.92); color: #fff; }
         bucle?.play().catch(() => {});
       },
     };
+  })();
+
+  /* ---------- pantalla de carga: avance real, sin esperas añadidas y con tope de 5 s ---------- */
+  (() => {
+    const carga = document.querySelector(".carga"), quieto = document.querySelector(".quieto");
+    const firma = Object.assign(new Image(), { src: "assets/marca/firma-crema.png" });
+    const desde = performance.now();
+    const reloj = setInterval(() => {
+      const v = actor.video();
+      const parte = !v || v.readyState >= 3 ? 1 : v.buffered.length && v.duration ? v.buffered.end(0) / v.duration : 0;
+      const listo = quieto.complete && firma.complete && (!v || v.readyState >= 3 || !!v.error);
+      carga.style.setProperty("--avance", `${(quieto.complete ? 30 : 0) + (firma.complete ? 10 : 0) + parte * 60}%`);
+      if (!listo && performance.now() - desde < 5000) return;
+      clearInterval(reloj);
+      carga.style.setProperty("--avance", "100%");
+      setTimeout(() => { document.body.classList.remove("cargando"); carga.classList.add("fuera"); }, 250);
+    }, 80);
   })();
 
   function abrirPaso() {
