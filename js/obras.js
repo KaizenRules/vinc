@@ -32,7 +32,7 @@ export const PROYECTOS = [
   },
   {
     id: "upg-fimm", titulo: "Posgrado en Ingeniería Metalúrgica y de Materiales", posgrado: true, cliente: "UNCP · Huancayo", cuando: "2026",
-    kpis: [["73 800", "de alcance en la campaña"], ["635", "clientes potenciales desde el enlace"], ["78", "ingresantes, +34,48 % frente al proceso anterior"]],
+    kpis: [["57 800", "de alcance en la campaña"], ["635", "clientes potenciales desde el enlace"], ["78", "ingresantes, +34,48 % frente al proceso anterior"]],
     resultado: "21 300 espectadores y 635 clics en el enlace, que se convirtieron en clientes potenciales (informe de resultados, mayo de 2026).",
     texto: "Campaña de admisión de la Unidad de Posgrado en Ingeniería Metalúrgica y de Materiales: videos, piezas gráficas y publicidad en redes.",
   },
@@ -82,13 +82,13 @@ export const REDES = [
 
 /* total de las campañas de tres posgrados de la UNCP (paneles de Facebook e informe de resultados 2026) */
 export const ALCANCE = {
-  total: "1 849 734", texto: "de alcance en las campañas de cuatro posgrados de la UNCP",
+  total: "1 833 734", texto: "de alcance en las campañas de cuatro posgrados de la UNCP",
   izq: ["2 889", "clientes potenciales", "sumando los cuatro posgrados"],
   der: ["4", "posgrados", "con 2 récords históricos de ingresantes"],
-  partes: [["779 455", "Administración"], ["761 235", "Ingeniería Civil"], ["235 244", "Ciencias Aplicadas"], ["73 800", "Ingeniería Metalúrgica"]],
+  partes: [["779 455", "Administración"], ["761 235", "Ingeniería Civil"], ["235 244", "Ciencias Aplicadas"], ["57 800", "Ingeniería Metalúrgica"]],
 };
 export const CINTA = [
-  "1 849 734 de alcance en campañas de posgrados de la UNCP",
+  "1 833 734 de alcance en campañas de posgrados de la UNCP",
   "2 récords históricos de ingresantes en la UNCP",
   "Placa Best Trafficking Work · FLAPPSIP 2026",
   "4 campañas políticas ganadas",

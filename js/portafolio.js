@@ -2,7 +2,7 @@
 import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
 import { SERIES } from "./fotos.js?v=13.4";
 import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.5";
-import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.3";
+import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.4";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
 import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
@@ -219,8 +219,8 @@ function proyecto(p) {
 function digital() {
   const cinta = CINTA.map((t) => `<span>${t}</span>`).join("");
   return `
-    ${portada("Marcas que se ven nítidas.", "ideas que no pasan de largo", "Soy Vincent Vergara. Hago marketing digital, diseño y video para universidades, clínicas y negocios que quieren que los miren.")}
-    <section class="bloque vidrio alcance"><div class="alcance__lado"><b>${ALCANCE.izq[0]}</b><span>${ALCANCE.izq[1]}</span><small>${ALCANCE.izq[2]}</small></div><div class="alcance__centro"><p class="alcance__num">${ALCANCE.total}</p><p class="alcance__txt">${ALCANCE.texto}</p><ul>${ALCANCE.partes.map(([n, q]) => `<li><b>${n}</b>${q}</li>`).join("")}</ul></div><div class="alcance__lado"><b>${ALCANCE.der[0]}</b><span>${ALCANCE.der[1]}</span><small>${ALCANCE.der[2]}</small></div></section>
+    ${portada("Marcas que se ven nítidas.", "Lo que vale la pena, primero se nota.", "Y yo solo quiero que te noten a ti: con ideas claras, buen diseño y números que se pueden mostrar.")}
+    <section class="bloque vidrio alcance"><p class="alcance__marca">Marketing institucional educativo</p><div class="alcance__lado"><b>${ALCANCE.izq[0]}</b><span>${ALCANCE.izq[1]}</span><small>${ALCANCE.izq[2]}</small></div><div class="alcance__centro"><p class="alcance__num">${ALCANCE.total}</p><p class="alcance__txt">${ALCANCE.texto}</p><ul>${ALCANCE.partes.map(([n, q]) => `<li><b>${n}</b>${q}</li>`).join("")}</ul></div><div class="alcance__lado"><b>${ALCANCE.der[0]}</b><span>${ALCANCE.der[1]}</span><small>${ALCANCE.der[2]}</small></div></section>
     <div class="cinta vidrio" aria-label="Resultados"><div class="cinta__tira">${cinta}${cinta.replace(/<span>/g, '<span aria-hidden="true">')}</div></div>
     ${PROYECTOS.filter((p) => CARRETES[p.id] || VIDEOS[p.id] || p.reels).map(proyecto).join("")}
     ${cierre("Hagamos que tu marca se vea.", "Hola Vinc, vi tu portafolio y quiero hacer crecer mi marca")}`;
@@ -389,7 +389,7 @@ function fotografia() {
     </button>`;
   }).join("");
   return `
-    ${portada("Fiestas, retratos y noche en los Andes.", "luz, gente y fiesta", "Toca un álbum para recorrer sus fotos.", "Me especializo en fotografía tradicional documental, retratos y street photography.")}
+    ${portada("Fiestas, retratos y noche en los Andes.", "Hay noches que merecen quedarse.", "Yo solo quiero guardarlas como fueron: la luz, la gente y ese instante que no vuelve.", "Me especializo en fotografía tradicional documental, retratos y street photography.")}
     <section class="bloque vidrio albumes">${cuadros}</section>
     ${cierre("¿Quieres fotos que se sientan?", "Hola Vinc, vi tu portafolio fotográfico y quiero cotizar una sesión")}`;
 }
@@ -513,7 +513,7 @@ function experiencia() {
 /* ---------- Planes ---------- */
 function planes() {
   return `
-    ${portada("Elige cómo crecemos.", "sin letra chica", "Un plan mensual, o un pago por resultados donde solo cobro comisión si tus ventas crecen.")}
+    ${portada("Elige cómo crecemos.", "Crecer es más fácil cuando nadie camina solo.", "Yo solo quiero caminar a tu lado: si tus ventas crecen, yo gano; si no, no te cobro de más.")}
     <div class="planes">${PLANES.map(([nombre, precio, incluye]) => `
       <article class="plan vidrio">
         <h2>${nombre}</h2>
