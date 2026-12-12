@@ -83,6 +83,8 @@ export const REDES = [
 /* total de las campañas de tres posgrados de la UNCP (paneles de Facebook e informe de resultados 2026) */
 export const ALCANCE = {
   total: "1 849 734", texto: "de alcance en las campañas de cuatro posgrados de la UNCP",
+  izq: ["2 889", "clientes potenciales", "sumando los cuatro posgrados"],
+  der: ["4", "posgrados", "con 2 récords históricos de ingresantes"],
   partes: [["779 455", "Administración"], ["761 235", "Ingeniería Civil"], ["235 244", "Ciencias Aplicadas"], ["73 800", "Ingeniería Metalúrgica"]],
 };
 export const CINTA = [

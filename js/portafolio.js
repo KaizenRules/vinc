@@ -2,7 +2,7 @@
 import { MODOS, PLANES, EXPERIENCIA as X, WHATSAPP } from "./datos.js?v=14.6";
 import { SERIES } from "./fotos.js?v=13.3";
 import { PIEZAS, SERIES_NUEVAS } from "./trabajos-img.js?v=13.4";
-import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.2";
+import { PROYECTOS, CINTA, ALCANCE, EQUIPO, CORREO, REDES } from "./obras.js?v=16.3";
 import { VIDEOS } from "./videos.js?v=12.1";
 import { CARRETES } from "./carretes.js?v=12.1";
 import { CASOS, PLAN, RECIBE } from "./politica.js?v=15.2";
@@ -220,7 +220,7 @@ function digital() {
   const cinta = CINTA.map((t) => `<span>${t}</span>`).join("");
   return `
     ${portada("Marcas que se ven nítidas.", "ideas que no pasan de largo", "Soy Vincent Vergara. Hago marketing digital, diseño y video para universidades, clínicas y negocios que quieren que los miren.")}
-    <section class="bloque vidrio alcance"><p class="alcance__num">${ALCANCE.total}</p><p class="alcance__txt">${ALCANCE.texto}</p><ul>${ALCANCE.partes.map(([n, q]) => `<li><b>${n}</b>${q}</li>`).join("")}</ul></section>
+    <section class="bloque vidrio alcance"><div class="alcance__lado"><b>${ALCANCE.izq[0]}</b><span>${ALCANCE.izq[1]}</span><small>${ALCANCE.izq[2]}</small></div><div class="alcance__centro"><p class="alcance__num">${ALCANCE.total}</p><p class="alcance__txt">${ALCANCE.texto}</p><ul>${ALCANCE.partes.map(([n, q]) => `<li><b>${n}</b>${q}</li>`).join("")}</ul></div><div class="alcance__lado"><b>${ALCANCE.der[0]}</b><span>${ALCANCE.der[1]}</span><small>${ALCANCE.der[2]}</small></div></section>
     <div class="cinta vidrio" aria-label="Resultados"><div class="cinta__tira">${cinta}${cinta.replace(/<span>/g, '<span aria-hidden="true">')}</div></div>
     ${PROYECTOS.filter((p) => CARRETES[p.id] || VIDEOS[p.id] || p.reels).map(proyecto).join("")}
     ${cierre("Hagamos que tu marca se vea.", "Hola Vinc, vi tu portafolio y quiero hacer crecer mi marca")}`;

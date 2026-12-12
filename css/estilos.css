@@ -573,3 +573,14 @@ h3 { font-size: 1.05rem; }
 .kpis span { font-size: .8rem; line-height: 1.25; color: var(--gris); }
 
 .yo p.yo__esp { margin: var(--e-2) 0; font-size: .98rem; line-height: 1.4; color: var(--tinta); font-style: italic; }
+
+/* alcance: cifra central y una cifra de apoyo a cada lado */
+.alcance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr); align-items: center; gap: var(--e-3); }
+.alcance__lado { text-align: center; }
+.alcance__lado b { display: block; font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--tinta); }
+.alcance__lado span { display: block; margin-top: 6px; font-weight: 500; }
+.alcance__lado small { display: block; margin-top: 4px; font-size: .8rem; color: var(--gris); }
+@media (max-width: 900px) {
+  .alcance { grid-template-columns: 1fr 1fr; }
+  .alcance__centro { grid-column: 1 / -1; grid-row: 1; }
+}
